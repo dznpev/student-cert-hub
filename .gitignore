@@ -29,3 +29,12 @@ Thumbs.db
 !.vscode/extensions.json
 !.vscode/settings.json
 .idea/
+
+# Tài liệu thiết kế
+DESIGN.md
+docs/superpowers/
+.superpowers/
+
+# Công cụ agent (skill local, không commit)
+.agents/
+skills-lock.json

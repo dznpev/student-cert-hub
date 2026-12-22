@@ -1,0 +1,340 @@
+/*
+ * HUTECH design tokens — the single source of truth for the interface.
+ *
+ * Values follow DESIGN.md (bản chuẩn hoá 22/12/2026) and the review in
+ * docs/DESIGN-REVIEW.md: a flat institutional canvas, readable type for both
+ * students and staff, a 4pt spacing rhythm and restrained geometry.
+ *
+ * Rules:
+ * - This is the only file allowed to hold raw colour values.
+ * - Styles outside the token blocks must use var(--ws-*) / var(--bs-*).
+ * - Dark mode is driven by [data-bs-theme="dark"] on <html> (user choice),
+ *   never by the operating system colour-scheme preference.
+ * - Light and dark declare the same semantic names; a token that lives in only
+ *   one block silently inherits the other theme's value when the theme flips.
+ */
+
+:root {
+  /* Brand */
+  --ws-hutech: #00529c;
+  --ws-hutech-d: #003d75;
+  --ws-hutech-l: #e6f0f9;
+  --ws-hutech-border: #b9cee4;
+  --ws-on-brand: #ffffff;
+
+  /* Status hues (chip backgrounds are the -l variants) */
+  --ws-accent: #b53c0b;
+  --ws-accent-d: #8f2f09;
+  --ws-accent-l: #fef2f0;
+  --ws-warn: #b45309;
+  --ws-warn-l: #fffbeb;
+  --ws-success: #15803d;
+  --ws-success-d: #0f6b32;
+  --ws-success-l: #ecfdf3;
+  --ws-fav: #e11d48;
+
+  /* Semantic text. `.text-danger` is the error message a user has to read when
+     a form rejects them, so it gets a text token of its own: #b53c0b measures
+     5.80:1 on --ws-panel and 5.54:1 on the flat page canvas. */
+  --ws-danger-text: #b53c0b;
+
+  /* Alert surfaces. Light reuses the status -l tints; the dark block lifts them,
+     because #2e1a12 differs from the #141f31 panel by 1.00:1 and would not read
+     as a box at all. */
+  --ws-alert-success-bg: var(--ws-success-l);
+  --ws-alert-warn-bg: var(--ws-warn-l);
+  --ws-alert-danger-bg: var(--ws-accent-l);
+  --ws-alert-info-bg: var(--ws-hutech-l);
+
+  /* Alert borders — a border equal to the fill leaves the box with no edge.
+     Each border is a mid-tint of its status that reads against its own fill. */
+  --ws-alert-success-border: #8cc7a8;
+  --ws-alert-warn-border: #e6b95c;
+  --ws-alert-danger-border: #e79c87;
+  --ws-alert-info-border: #86b0d7;
+
+  /* Marks painted inside a checked control. Bootstrap bakes a white stroke
+     into its data URIs; on a dark surface the checkbox fills with
+     --ws-hutech-text (a light fill), so the mark has to be a token too. */
+  --ws-check-mark: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath fill='none' stroke='%23ffffff' stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='m6 10 3 3 6-6'/%3e%3c/svg%3e");
+  --ws-radio-mark: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='2' fill='%23ffffff'/%3e%3c/svg%3e");
+  /* The switch knob. Bootstrap bakes a white circle into the checked switch, so
+     the knob stays #ffffff on the #00529c track here (7.82:1). */
+  --ws-switch-knob: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='%23ffffff'/%3e%3c/svg%3e");
+  /* The same knob in its focus state, where Bootstrap paints an outside blue.
+     Drawn in the brand on the unchecked (page-coloured) track. */
+  --ws-switch-knob-focus: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='%2300529c'/%3e%3c/svg%3e");
+  /* The `.form-select` chevron. Bootstrap draws it in its own grey, which is
+     invisible on the navy panel; the dark block repaints it in the muted ink. */
+  --ws-select-arrow: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%234a5768' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+
+  /* Surfaces. The canvas is a flat neutral, never a gradient; panels are
+     opaque white with a hairline, never translucent glass. */
+  --ws-page-bg: #f5f7fa;
+  --ws-panel: #ffffff;
+  --ws-panel-solid: #ffffff;
+  --ws-tile: #ffffff;
+  --ws-sidebar: #ffffff;
+  --ws-chip-bg: #edf1f6;
+
+  /* Text */
+  --ws-fg: #0f172a;
+  --ws-fg-2: #4a5768;
+  --ws-muted: #556274;
+  --ws-line: #e4eaf3;
+  /* Control borders are the 3:1 indicator (WCAG 1.4.11); #708197 measures
+     3.98:1 on the panel. --ws-control-idle is deliberately not #79879a: that
+     value is 3.65:1 and fails for small table headers. #667080 measures 5.00:1. */
+  --ws-control: #708197;
+  --ws-control-idle: #667080;
+
+  /* Interaction states */
+  --ws-row-hover: #f1f5f9;
+  --ws-row-selected: #e6f0f9;
+  --ws-row-selected-bar: #00529c;
+  --ws-disabled-bg: #edf1f6;
+  --ws-disabled-fg: #667080;
+
+  /* Glass / scrim. The blur token is neutralised: overlays are solid scrims. */
+  --ws-scrim: #0c1524a8;
+  --ws-scrim-edge: #ffffff2b;
+  --ws-on-scrim: #f3f7fc;
+  --ws-on-scrim-muted: #c3d4e6;
+  --ws-blur: none;
+
+  /* Radius scale — no value outside this scale is allowed.
+     Pill shape is reserved for switches and removable filter chips. */
+  --ws-r-xs: 4px;
+  --ws-r-tick: 6px;
+  --ws-r-sm: 8px;
+  --ws-r-menu: 10px;
+  --ws-r-bar: 10px;
+  --ws-r-card: 12px;
+  --ws-r: 12px;
+  --ws-r-dialog: 16px;
+  --ws-r-pill: 999px;
+
+  /* Spacing scale — 4pt rhythm, --ws-s1 is the 2px alignment step only. */
+  --ws-s1: 2px;
+  --ws-s2: 4px;
+  --ws-s3: 8px;
+  --ws-s4: 12px;
+  --ws-s5: 16px;
+  --ws-s6: 20px;
+  --ws-s7: 24px;
+  --ws-s8: 32px;
+  --ws-s9: 40px;
+  --ws-s10: 56px;
+
+  /* Control geometry (44px is the 2.5.8-friendly target; the dense admin table
+     keeps 36px buttons and a 40px field, both above the 24px floor). */
+  --ws-btn-h: 36px;
+  --ws-field-h: 40px;
+  --ws-chip-h: 26px;
+  --ws-row-h: 52px;
+  --ws-toolbar-h: 64px;
+  --ws-topbar-h: 64px;
+  --ws-sidebar-w: 238px;
+
+  /* Elevation: cards carry a hairline, not a shadow. */
+  --ws-shadow-panel: 0 1px 3px rgb(15 23 42 / 0.06);
+  --ws-shadow-menu: 0 4px 12px rgb(15 23 42 / 0.1);
+  --ws-shadow-dialog: 0 12px 32px rgb(15 23 42 / 0.16);
+
+  /* Type scale. Floor is 12px (caption); 13px for status text; 14px for data
+     read all day; 16px for body, forms and the student portal. */
+  --ws-t-caption: 12px;
+  --ws-t-badge: 13px;
+  --ws-t-rail: 13px;
+  --ws-t-chip: 13px;
+  --ws-t-sub: 13px;
+  --ws-t-table: 14px;
+  --ws-t-card: 15px;
+  --ws-t-base: 16px;
+  --ws-t-lead: 18px;
+  --ws-t-h4: 18px;
+  --ws-t-h3: 20px;
+  --ws-t-h2: 24px;
+  --ws-t-h1: 30px;
+  --ws-t-display: 36px;
+  --ws-t-kpi: 30px;
+
+  /* Motion */
+  --ws-dur-instant: 0ms;
+  --ws-dur-fast: 120ms;
+  --ws-dur-normal: 180ms;
+  --ws-dur-slow: 220ms;
+
+  /* Families */
+  --ws-font-head: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --ws-font-body: 'Noto Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Chart palette — six series, colour-blind friendly, measured on the panel. */
+  --ws-chart-1: #0072b2;
+  --ws-chart-2: #b84e00;
+  --ws-chart-3: #007a59;
+  --ws-chart-4: #804c99;
+  --ws-chart-5: #936300;
+  --ws-chart-6: #a83d72;
+  --ws-chart-grid: #e4eaf3;
+  --ws-chart-axis: #4a5768;
+
+  /* Bootstrap bridge — every Bootstrap class in the app follows these */
+  --bs-primary: var(--ws-hutech);
+  /* The brand byte-triple, not #005f9c: `.text-primary` / `.bg-primary` /
+     `.text-bg-primary` paint from this value, and a second triple would be the
+     "two coexisting blues" anti-pattern. */
+  --bs-primary-rgb: 0, 82, 156;
+  --bs-link-color: var(--ws-hutech);
+  --bs-link-color-rgb: 0, 82, 156;
+  --bs-body-color: var(--ws-fg);
+  --bs-body-bg: var(--ws-page-bg);
+  --bs-emphasis-color: var(--ws-fg);
+  --bs-secondary-color: var(--ws-fg-2);
+  --bs-secondary-bg: var(--ws-chip-bg);
+  --bs-tertiary-color: var(--ws-muted);
+  --bs-tertiary-bg: var(--ws-chip-bg);
+  --bs-border-color: var(--ws-line);
+  --bs-body-font-family: var(--ws-font-body);
+  --bs-body-font-size: var(--ws-t-base);
+  --bs-body-line-height: 1.5;
+  --bs-border-radius: var(--ws-r-sm);
+  --bs-border-radius-sm: var(--ws-r-tick);
+  --bs-border-radius-lg: var(--ws-r-card);
+  /* The focus ring is a token pair: the solid ring carries the contrast, the
+     translucent halo is decorative reinforcement only. */
+  --ws-focus: #00529c;
+  --ws-focus-ring: rgba(0, 82, 156, .25);
+  --bs-focus-ring-color: var(--ws-focus-ring);
+  /* The text `.invalid-feedback` paints with: the same error colour as
+     `.text-danger`, so a validation message is legible on the panel and on the
+     page. Bootstrap's own #dc3545 measures 4.49:1 on the panel — below AA. */
+  --bs-form-invalid-color: var(--ws-danger-text);
+  /* The invalid control's border, and the rgb triple behind its focus halo. */
+  --bs-form-invalid-border-color: var(--ws-danger-text);
+  --bs-danger-rgb: 181, 60, 11;
+  --bs-success-rgb: 21, 128, 61;
+  --bs-table-striped-bg: transparent;
+  --bs-table-hover-bg: var(--ws-row-hover);
+}
+
+[data-bs-theme="dark"] {
+  /* Brand — --ws-hutech stays the button/background blue; blue TEXT on a dark
+     surface must use --ws-hutech-text (#00529c is only 2.12:1 on dark). */
+  --ws-hutech-text: #6dbded;
+  --ws-hutech-l: #12283f;
+  --ws-hutech-border: #3d6a99;
+  --ws-on-brand: #ffffff;
+
+  /* Status hues — chip text needs the lighter -text variants on dark chips */
+  --ws-accent-d: #8f2f09;
+  --ws-success-d: #0f6b32;
+  --ws-success-l: #12301f;
+  --ws-warn-l: #2c2413;
+  --ws-accent-l: #2e1a12;
+  --ws-success-text: #6ee7a8;
+  --ws-warn-text: #fbbf5c;
+  --ws-accent-text: #fca58a;
+
+  /* Semantic text: the accent's light variant, so `.text-danger` stays legible
+     on the navy panel (8.57:1). */
+  --ws-danger-text: #fca58a;
+
+  /* Alert surfaces: lifted one step off the navy so the box reads as a box. */
+  --ws-alert-success-bg: #1a3a28;
+  --ws-alert-warn-bg: #3a2f1a;
+  --ws-alert-danger-bg: #452a1f;
+  --ws-alert-info-bg: #16324d;
+
+  /* Alert borders: lifted so each border reads against its own fill. */
+  --ws-alert-success-border: #2f6b49;
+  --ws-alert-warn-border: #7a6233;
+  --ws-alert-danger-border: #8a5340;
+  --ws-alert-info-border: #33638f;
+
+  /* The mark inside a checked control, in the dark panel ink: it sits on the
+     light --ws-hutech-text fill, where a white mark would be 2.07:1. */
+  --ws-check-mark: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath fill='none' stroke='%23141f31' stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='m6 10 3 3 6-6'/%3e%3c/svg%3e");
+  --ws-radio-mark: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='2' fill='%23141f31'/%3e%3c/svg%3e");
+  /* The switch knob inverts with the track: the checked track is the light
+     --ws-hutech-text, so the knob is the panel ink (7.99:1). */
+  --ws-switch-knob: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='%23141f31'/%3e%3c/svg%3e");
+  --ws-switch-knob-focus: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='%236dbded'/%3e%3c/svg%3e");
+  --ws-select-arrow: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23b3c1d3' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+
+  /* Surfaces and text — a flat navy canvas, no decorative radial glow. */
+  --ws-page-bg: #0c1524;
+  --ws-panel: #141f31;
+  --ws-panel-solid: #141f31;
+  --ws-tile: #18242f;
+  --ws-sidebar: #101d2e;
+  --ws-chip-bg: #1c2942;
+  --ws-fg: #e8eef6;
+  --ws-fg-2: #b3c1d3;
+  --ws-muted: #8fa0b5;
+  --ws-line: #304159;
+  --ws-control: #6b7d93;
+  --ws-control-idle: #7b8ca2;
+
+  /* Interaction states */
+  --ws-row-hover: #1c2942;
+  --ws-row-selected: #12283f;
+  --ws-row-selected-bar: #6dbded;
+  --ws-disabled-bg: #1c2942;
+  --ws-disabled-fg: #8fa0b5;
+
+  /* Elevation */
+  --ws-shadow-panel: 0 1px 3px rgb(0 0 0 / 0.24);
+  --ws-shadow-menu: 0 4px 12px rgb(0 0 0 / 0.36);
+  --ws-shadow-dialog: 0 12px 32px rgb(0 0 0 / 0.52);
+
+  /* Chart palette — lifted for the navy panel. */
+  --ws-chart-1: #56b4e9;
+  --ws-chart-2: #e69f00;
+  --ws-chart-3: #46cf9b;
+  --ws-chart-4: #c5a3ff;
+  --ws-chart-5: #f0e442;
+  --ws-chart-6: #cc79a7;
+  --ws-chart-grid: #304159;
+  --ws-chart-axis: #b3c1d3;
+
+  /* Focus */
+  --ws-focus: #6dbded;
+
+  /* Bootstrap bridge — button/link text switches, backgrounds stay navy */
+  --bs-primary: var(--ws-hutech);
+  --bs-primary-rgb: 0, 82, 156;
+  --bs-link-color: var(--ws-hutech-text);
+  /* Byte triple of --ws-hutech-text (#6dbded), not #6bbded: the link colour and
+     the rgb triple must name the same blue. */
+  --bs-link-color-rgb: 109, 189, 237;
+  --bs-body-color: var(--ws-fg);
+  --bs-body-bg: #0c1524;
+  --bs-emphasis-color: var(--ws-fg);
+  --bs-secondary-color: var(--ws-fg-2);
+  --bs-secondary-bg: #1c2942;
+  --bs-tertiary-color: var(--ws-muted);
+  --bs-tertiary-bg: #1c2942;
+  --bs-border-color: var(--ws-line);
+  /* Both bridge variables are declared in the dark block too: a value that
+     lives only in :root silently keeps the light colour when the theme flips. */
+  --ws-focus-ring: rgba(109, 189, 237, .25);
+  --bs-focus-ring-color: var(--ws-focus-ring);
+  --bs-form-invalid-color: var(--ws-danger-text);
+  /* The invalid border is the dark danger text (9.48:1 on the field fill) and
+     the triples are the byte values of the dark status text. */
+  --bs-form-invalid-border-color: var(--ws-danger-text);
+  --bs-danger-rgb: 252, 165, 138;
+  --bs-success-rgb: 110, 231, 168;
+  --bs-table-striped-bg: transparent;
+  --bs-table-hover-bg: #18242f;
+}
+
+/* Touch screens get the 44px target (WCAG 2.5.8 asks for 24px; the product
+   standard for fingers is 44px, and 48px on the smallest phones). */
+@media (max-width: 575.98px) {
+  :root {
+    --ws-btn-h: 44px;
+    --ws-field-h: 44px;
+  }
+}
