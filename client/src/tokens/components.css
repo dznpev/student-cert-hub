@@ -2348,6 +2348,7 @@ select.fld {
   font-weight: 700;
   line-height: 1.33;
   letter-spacing: -0.01em;
+  text-wrap: balance;
 }
 
 .portal-auth-description {
@@ -2392,4 +2393,421 @@ select.fld {
 
 [data-bs-theme="dark"] .portal-theme-toggle:focus-visible {
   outline-color: var(--ws-hutech-text);
+}
+
+/* Sign-in — institutional split layout -------------------------------------
+ * The sign-in screen is the first surface a visitor meets, so it states what
+ * the product is instead of listing demo credentials in the form. The brand
+ * column carries the university wordmark and the product statement; the form
+ * column stays quiet. Below 768px the brand
+ * column collapses to a 72px band so the form is what a phone shows first.
+ */
+
+.portal-auth-screen--split {
+  padding: 0;
+  place-items: stretch;
+  grid-template-columns: minmax(0, 1fr);
+  background-color: var(--ws-page-bg);
+}
+
+.portal-auth-brand {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ws-s4) var(--ws-s5);
+  padding: calc(var(--ws-s4) + env(safe-area-inset-top, 0px)) calc(var(--ws-s6) + 44px) var(--ws-s4) var(--ws-s6);
+  background-color: var(--ws-hutech);
+  color: var(--ws-on-brand);
+}
+
+/* Auth controls are tapped on phones more than anywhere else in the product:
+   `manipulation` removes the 300ms double-tap delay without disabling pinch. */
+.portal-auth-card :is(button, a, input, label, summary) {
+  touch-action: manipulation;
+}
+
+.portal-auth-brand__identity {
+  display: flex;
+  align-items: center;
+  gap: var(--ws-s4);
+  min-width: 0;
+}
+
+.portal-auth-brand__logo img {
+  display: block;
+  width: 8rem;
+  height: auto;
+}
+
+.portal-auth-brand__intro,
+.portal-auth-brand__footer {
+  display: none;
+}
+
+.portal-auth-pane {
+  display: grid;
+  place-items: center;
+  padding: var(--ws-s7) var(--ws-s6);
+}
+
+.portal-auth-header--start {
+  margin-bottom: var(--ws-s6);
+  text-align: left;
+}
+
+.portal-auth-header--start .portal-auth-title {
+  font-size: var(--ws-t-h1);
+  line-height: 1.33;
+}
+
+/* Role switch (R59): two tabs on a hairline, not a filled segmented control -
+   the selected surface would need a fourth panel tone in dark mode. */
+.portal-auth-fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.portal-auth-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-bottom: var(--ws-s6);
+  border-bottom: 1px solid var(--ws-line);
+}
+
+.portal-auth-tab {
+  position: relative;
+  display: flex;
+}
+
+.portal-auth-tab input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.portal-auth-tab span {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  margin-bottom: -1px;
+  border-bottom: 2px solid transparent;
+  color: var(--ws-fg-2);
+  font-size: var(--ws-t-base);
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.portal-auth-tab input:checked + span {
+  color: var(--ws-hutech);
+  border-bottom-color: var(--ws-hutech);
+}
+
+.portal-auth-tab input:focus-visible + span {
+  outline: 2px solid var(--ws-focus);
+  outline-offset: -2px;
+}
+
+[data-bs-theme="dark"] .portal-auth-tab input:checked + span {
+  color: var(--ws-hutech-text);
+  border-bottom-color: var(--ws-hutech-text);
+}
+
+.portal-auth-field {
+  margin-bottom: var(--ws-s5);
+}
+
+.portal-auth-field .form-label {
+  margin-bottom: var(--ws-s3);
+}
+
+.portal-auth-help {
+  margin: var(--ws-s2) 0 0;
+  color: var(--ws-fg-2);
+  font-size: var(--ws-t-badge);
+  line-height: 1.5;
+}
+
+/* A help line that opens a view (before the first field) separates from the
+   field instead of sitting flush against its label. */
+.portal-auth-help--lead {
+  margin-bottom: var(--ws-s5);
+}
+
+.portal-auth-code {
+  margin: 0 0 var(--ws-s5);
+  padding: var(--ws-s3) var(--ws-s4);
+  color: var(--ws-fg-2);
+  background-color: var(--ws-chip-bg);
+  border-radius: var(--ws-r-sm);
+  font-size: var(--ws-t-badge);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.portal-auth-password {
+  position: relative;
+}
+
+.portal-auth-password .form-control {
+  padding-right: var(--ws-s10);
+}
+
+.portal-auth-password__toggle {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  padding: 0;
+  color: var(--ws-fg-2);
+  background-color: transparent;
+  border: 0;
+  border-radius: var(--ws-r-sm);
+  cursor: pointer;
+}
+
+.portal-auth-password__toggle:hover {
+  color: var(--ws-fg);
+}
+
+.portal-auth-password__toggle:focus-visible {
+  outline: 2px solid var(--ws-focus);
+  outline-offset: -2px;
+}
+
+.portal-auth-alert {
+  margin: 0 0 var(--ws-s5);
+  padding: var(--ws-s3) var(--ws-s4);
+  font-size: var(--ws-t-card);
+}
+
+.portal-auth-submit {
+  width: 100%;
+  min-height: 44px;
+  margin-top: var(--ws-s2);
+}
+
+.portal-auth-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--ws-s6);
+  margin-top: var(--ws-s4);
+}
+
+.portal-auth-links .btn.btn-link {
+  min-height: 44px;
+  font-size: var(--ws-t-card);
+}
+
+.portal-auth-verified {
+  display: flex;
+  align-items: center;
+  gap: var(--ws-s3);
+  margin: 0 0 var(--ws-s4);
+  color: var(--ws-success);
+  font-size: var(--ws-t-card);
+  line-height: 1.5;
+}
+
+[data-bs-theme="dark"] .portal-auth-verified {
+  color: var(--ws-success-text);
+}
+
+/* Demo accounts. A disclosure, not a second card: the form stays the only
+   surface, and the sample logins are one deliberate click away. */
+.portal-auth-demo {
+  margin-top: var(--ws-s7);
+  padding-top: var(--ws-s5);
+  border-top: 1px solid var(--ws-line);
+}
+
+.portal-auth-demo > summary {
+  display: flex;
+  align-items: center;
+  gap: var(--ws-s3);
+  min-height: 44px;
+  color: var(--ws-fg-2);
+  font-size: var(--ws-t-card);
+  font-weight: 500;
+  line-height: 1.5;
+  list-style: none;
+  cursor: pointer;
+}
+
+.portal-auth-demo > summary::-webkit-details-marker {
+  display: none;
+}
+
+.portal-auth-demo > summary svg {
+  transition: transform var(--ws-dur-fast) cubic-bezier(0.2, 0, 0, 1);
+}
+
+.portal-auth-demo[open] > summary svg {
+  transform: rotate(90deg);
+}
+
+.portal-auth-demo > summary:focus-visible {
+  outline: 2px solid var(--ws-focus);
+  outline-offset: 2px;
+  border-radius: var(--ws-r-xs);
+}
+
+.portal-auth-demo__note {
+  margin: var(--ws-s2) 0 var(--ws-s3);
+  color: var(--ws-fg-2);
+  font-size: var(--ws-t-badge);
+  line-height: 1.5;
+}
+
+.portal-auth-demo__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.portal-auth-demo__row {
+  display: flex;
+  align-items: center;
+  gap: var(--ws-s3);
+  padding: var(--ws-s3) 0;
+  border-top: 1px solid var(--ws-line);
+}
+
+.portal-auth-demo__who {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--ws-s1) var(--ws-s3);
+  min-width: 0;
+}
+
+.portal-auth-demo__role {
+  color: var(--ws-fg);
+  font-size: var(--ws-t-badge);
+  font-weight: 600;
+}
+
+.portal-auth-demo__id {
+  color: var(--ws-fg);
+  font-size: var(--ws-t-table);
+  font-variant-numeric: tabular-nums;
+}
+
+.portal-auth-demo__name {
+  color: var(--ws-fg-2);
+  font-size: var(--ws-t-badge);
+}
+
+.portal-auth-demo__footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--ws-s5);
+  margin-top: var(--ws-s3);
+}
+
+.portal-auth-demo__footer .btn.btn-link {
+  padding-inline: 0;
+  font-size: var(--ws-t-card);
+  text-align: left;
+}
+
+.portal-auth-verify {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  min-height: 44px;
+  margin-top: var(--ws-s5);
+  color: var(--ws-hutech);
+  font-size: var(--ws-t-card);
+  font-weight: 500;
+  text-underline-offset: 2px;
+}
+
+[data-bs-theme="dark"] .portal-auth-verify {
+  color: var(--ws-hutech-text);
+}
+
+@media (min-width: 576px) {
+  .portal-auth-pane {
+    padding: var(--ws-s8);
+  }
+}
+
+@media (max-width: 575.98px) {
+  .portal-auth-card {
+    padding: var(--ws-s6);
+  }
+}
+
+.portal-auth-brand__headline {
+  margin: 0 0 var(--ws-s3);
+  color: var(--ws-on-brand);
+  font-family: var(--ws-font-head);
+  font-size: var(--ws-t-h2);
+  font-weight: 600;
+  line-height: 1.33;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.portal-auth-brand__note {
+  max-width: 34ch;
+  margin: 0;
+  color: var(--ws-on-brand-muted);
+  font-size: var(--ws-t-card);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.portal-auth-brand__footer {
+  margin: 0;
+  color: var(--ws-on-brand-muted);
+  font-size: var(--ws-t-caption);
+  line-height: 1.5;
+}
+
+/* The split layout is declared after every base rule in this section so its
+   `display: block` and auto margins win over the mobile band without a second
+   specificity layer. */
+@media (min-width: 768px) {
+  .portal-auth-screen--split {
+    grid-template-columns: minmax(20rem, 27rem) minmax(0, 1fr);
+  }
+
+  .portal-auth-brand {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: var(--ws-s7);
+    padding: var(--ws-s9) var(--ws-s8) var(--ws-s7);
+  }
+
+  .portal-auth-brand__identity {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .portal-auth-brand__logo img {
+    width: 11rem;
+  }
+
+  .portal-auth-brand__intro,
+  .portal-auth-brand__footer {
+    display: block;
+  }
+
+  .portal-auth-brand__footer {
+    margin-top: auto;
+  }
 }

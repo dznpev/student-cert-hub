@@ -1140,10 +1140,17 @@ describe('cổng sinh viên và màn hình độc lập', () => {
       createElement(ThemeContext.Provider, { value: { theme: 'light', toggleTheme() {} } },
         createElement(StudentPortal, { ...props, ...overrides })))
 
-    // Signed out: the login card.
+    // Signed out: the login card. One form, not a two-step account chooser, and
+    // the sample logins sit behind a disclosure instead of inline debug text.
     const signedOut = render()
     expect(signedOut).toContain('portal-auth-card')
-    expect(signedOut).toContain('Chọn loại tài khoản để tiếp tục đăng nhập mẫu.')
+    expect(signedOut).toContain('Dùng MSSV và mật khẩu được cấp.')
+    expect(signedOut).toMatch(/autocomplete="username"/i)
+    expect(signedOut).toMatch(/autocomplete="current-password"/i)
+    expect(signedOut).toContain('aria-label="Hiện mật khẩu"')
+    expect(signedOut).toContain('<details class="portal-auth-demo">')
+    expect(signedOut).toContain('Tài khoản dùng thử')
+    expect(signedOut).not.toContain('Mật khẩu mẫu ban đầu')
 
     // Signed in: the shell, every student section and the overview tiles —
     // the branch the missing studentPages import used to blank.
@@ -1170,6 +1177,18 @@ describe('cổng sinh viên và màn hình độc lập', () => {
     expect(preview).toContain('portal-shell--no-sidebar')
     expect(preview).toContain('Chọn hồ sơ xem thử')
     expect(preview).toContain('Về đăng nhập')
+  })
+
+  // The sign-in screen is the product's first surface: a brand column carrying
+  // the product identity and a form column at the 440px auth width. The column
+  // is only folded in at >=992px, and no rule in the block hard-codes a colour.
+  it('màn hình đăng nhập có cột thương hiệu và form 440px, không màu thô', () => {
+    const css = componentsCss()
+    expect(css).toMatch(/\.portal-auth-brand\s*\{[^}]*background-color:\s*var\(--ws-hutech\)/)
+    expect(css).toMatch(/\.portal-auth-screen--split\s*\{[^}]*grid-template-columns:\s*minmax\(20rem, 27rem\)/)
+    expect(css).toMatch(/\.portal-auth-demo\s*\{[^}]*border-top:\s*1px solid var\(--ws-line\)/)
+    const splitBlock = css.slice(css.indexOf('.portal-auth-screen--split'))
+    expect(splitBlock).not.toMatch(/#[0-9a-f]{3,8}\b/i)
   })
 })
 

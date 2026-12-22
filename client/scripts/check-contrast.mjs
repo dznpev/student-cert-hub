@@ -225,6 +225,13 @@ const PAIRS = [
   { mode: 'dark', fg: '--ws-alert-warn-border', bg: '--ws-alert-warn-bg', min: 1.5, name: 'alert-warning border on fill' },
   { mode: 'dark', fg: '--ws-alert-danger-border', bg: '--ws-alert-danger-bg', min: 1.5, name: 'alert-danger border on fill' },
   { mode: 'dark', fg: '--ws-alert-info-border', bg: '--ws-alert-info-bg', min: 1.5, name: 'alert-info border on fill' },
+  // The sign-in brand column is #00529c in both themes, so its secondary ink
+  // is declared once per block with the same value instead of following the
+  // theme. The specimen sits on the darker brand shade.
+  { mode: 'light', fg: '--ws-on-brand-muted', bg: '--ws-hutech', name: 'on-brand muted' },
+  { mode: 'dark', fg: '--ws-on-brand-muted', bg: '--ws-hutech', name: 'on-brand muted' },
+  { mode: 'light', fg: '--ws-on-brand', bg: '--ws-hutech-d', name: 'specimen code on brand shade' },
+  { mode: 'dark', fg: '--ws-on-brand', bg: '--ws-hutech-d', name: 'specimen code on brand shade' },
   // The switch knob (W1) is a non-text control, so it is held to 3:1 against
   // the track it sits on. The checked track is --ws-hutech in light and
   // --ws-hutech-text in dark; the focus knob only shows while the switch is

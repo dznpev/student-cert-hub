@@ -15,12 +15,20 @@
  */
 
 :root {
+  /* Native scrollbars, form controls and the date picker follow the chosen
+     theme instead of the OS preference. */
+  color-scheme: light;
+
   /* Brand */
   --ws-hutech: #00529c;
   --ws-hutech-d: #003d75;
   --ws-hutech-l: #e6f0f9;
   --ws-hutech-border: #b9cee4;
   --ws-on-brand: #ffffff;
+  /* Secondary text on the brand surface. The brand panel is #00529c in both
+     themes, so this pair is declared with the same value in both blocks
+     instead of following --ws-fg-2, which flips with the theme. */
+  --ws-on-brand-muted: #d6e5f4;
 
   /* Status hues (chip backgrounds are the -l variants) */
   --ws-accent: #b53c0b;
@@ -219,12 +227,15 @@
 }
 
 [data-bs-theme="dark"] {
-  /* Brand — --ws-hutech stays the button/background blue; blue TEXT on a dark
+  color-scheme: dark;
+
+  /* Brand - --ws-hutech stays the button/background blue; blue TEXT on a dark
      surface must use --ws-hutech-text (#00529c is only 2.12:1 on dark). */
   --ws-hutech-text: #6dbded;
   --ws-hutech-l: #12283f;
   --ws-hutech-border: #3d6a99;
   --ws-on-brand: #ffffff;
+  --ws-on-brand-muted: #d6e5f4;
 
   /* Status hues — chip text needs the lighter -text variants on dark chips */
   --ws-accent-d: #8f2f09;

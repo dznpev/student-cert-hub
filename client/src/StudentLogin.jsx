@@ -1,5 +1,5 @@
 import { getStudentAccountStatus } from './studentAccountStatuses.js'
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import hutechLogo from './assets/hutech-logo.png'
 import { demoManagementAccounts } from './demoManagementAccounts.js'
 import { demoStudentActivation } from './demoStudentActivation.js'
@@ -7,58 +7,139 @@ import StudentPasswordReset from './StudentPasswordReset.jsx'
 import ThemeToggleButton from './components/ThemeToggleButton.jsx'
 
 import { demoPassword } from './demoPassword.js'
+
 const accountTypes = [
   { id: 'student', label: 'Sinh viên' },
   { id: 'management', label: 'Quản trị' },
 ]
 
+const viewTitles = {
+  login: 'Đăng nhập',
+  activation: 'Kích hoạt tài khoản',
+  reset: 'Quên mật khẩu',
+}
+
 export default function StudentLogin({ students, studentPasswords, onSignIn, onManagementSignIn, onActivateDemoStudent, onVerifyDemoActivation, onRequestReset, onResetPassword, onPreview, adminPreviewAvailable }) {
-  const [accountType, setAccountType] = useState('')
-  const [managementRole, setManagementRole] = useState('')
-  const [showCredentials, setShowCredentials] = useState(false)
-  const [studentCode, setStudentCode] = useState('')
+  const [view, setView] = useState('login')
+  const [accountType, setAccountType] = useState('student')
+  const [identifier, setIdentifier] = useState('')
   const [password, setPassword] = useState('')
+  const [showPassword, setShowPassword] = useState(false)
   const [error, setError] = useState('')
-  const [showActivation, setShowActivation] = useState(false)
-  const [showPasswordReset, setShowPasswordReset] = useState(false)
+  const [notice, setNotice] = useState('')
   const [activationCode, setActivationCode] = useState('')
   const [activationVerified, setActivationVerified] = useState(false)
   const [initialPassword, setInitialPassword] = useState('')
   const [initialPasswordConfirmation, setInitialPasswordConfirmation] = useState('')
-  const [notice, setNotice] = useState('')
-  const demoStudents = students.filter((student) => student.userId?.startsWith('demo-') && getStudentAccountStatus(student) === 'active')
+  const submitRef = useRef(null)
+  const identifierRef = useRef(null)
+  const activationIdentifierRef = useRef(null)
+  const activationPasswordRef = useRef(null)
+  const errorRef = useRef(null)
   const isManagement = accountType === 'management'
-  const managementAccount = demoManagementAccounts[managementRole]
-  const canContinue = accountType === 'student' || Boolean(isManagement && managementAccount)
+  const demoStudents = students.filter((student) => student.userId?.startsWith('demo-') && getStudentAccountStatus(student) === 'active')
+  const demoPendingStudent = students.find((student) => getStudentAccountStatus(student) === 'pending')
   const identifierLabel = isManagement ? 'Tên đăng nhập' : 'MSSV'
+  const description = view === 'reset'
+    ? 'Nhập MSSV để nhận mã đặt lại mật khẩu.'
+    : view === 'activation'
+      ? (activationVerified ? 'Đặt mật khẩu cho tài khoản sau khi xác minh mã.' : 'Nhập MSSV và mã kích hoạt do quản trị viên cấp.')
+      : isManagement
+        ? 'Dùng tài khoản quản trị được cấp để tiếp tục.'
+        : 'Dùng MSSV và mật khẩu được cấp.'
 
-  function continueToLogin(event) {
-    event.preventDefault()
-    if (canContinue) setShowCredentials(true)
-  }
+  // Focus follows the view change, but only where a fine pointer is present:
+  // auto-focusing on a phone would open the keyboard over the brand band.
+  useEffect(() => {
+    const finePointer = window.matchMedia?.('(hover: hover) and (pointer: fine)').matches ?? false
+    if (!finePointer) return
+    if (view === 'login') identifierRef.current?.focus()
+    else if (view === 'activation') {
+      (activationVerified ? activationPasswordRef.current : activationIdentifierRef.current)?.focus()
+    }
+  }, [view, activationVerified])
 
-  function goBack() {
-    setStudentCode('')
-    setPassword('')
+  // A failed submit moves focus to the message, so the reason is announced
+  // before the reader reaches the button again.
+  useEffect(() => {
+    if (error) errorRef.current?.focus()
+  }, [error])
+
+  function clearMessages() {
     setError('')
     setNotice('')
-    setShowCredentials(false)
   }
 
-  function toggleActivation(open) {
-    setShowActivation(open)
+  function chooseAccountType(type) {
+    setAccountType(type)
+    setIdentifier('')
+    setPassword('')
+    setShowPassword(false)
+    clearMessages()
+  }
+
+  function startActivation() {
+    setView('activation')
     setActivationCode('')
     setActivationVerified(false)
     setInitialPassword('')
     setInitialPasswordConfirmation('')
     setPassword('')
-    setError('')
-    setNotice('')
+    clearMessages()
+  }
+
+  function startPasswordReset() {
+    setView('reset')
+    setPassword('')
+    clearMessages()
+  }
+
+  function backToLogin() {
+    setView('login')
+    setShowPassword(false)
+    setActivationCode('')
+    setActivationVerified(false)
+    setInitialPassword('')
+    setInitialPasswordConfirmation('')
+    clearMessages()
+  }
+
+  function submitLogin(event) {
+    event.preventDefault()
+    const code = identifier.trim()
+    if (!code || !password) {
+      setError(isManagement ? 'Nhập tên đăng nhập và mật khẩu.' : 'Nhập MSSV và mật khẩu.')
+      return
+    }
+    if (isManagement) {
+      const role = Object.keys(demoManagementAccounts)
+        .find((key) => demoManagementAccounts[key].username.toLowerCase() === code.toLowerCase())
+      if (!role) {
+        setError('Tên đăng nhập hoặc mật khẩu không đúng. Kiểm tra lại và thử lại.')
+        return
+      }
+      setError(onManagementSignIn(role, code, password))
+      return
+    }
+    const student = students.find((item) => item.studentCode === code)
+    if (student && getStudentAccountStatus(student) === 'pending') {
+      setError('Tài khoản đang chờ kích hoạt. Dùng mã kích hoạt được cấp để đặt mật khẩu trước khi đăng nhập.')
+      return
+    }
+    if (!student?.userId || password !== (studentPasswords[student.studentId] ?? demoPassword)) {
+      setError('MSSV hoặc mật khẩu không đúng. Kiểm tra lại và thử lại.')
+      return
+    }
+    if (student.accountDisabled) {
+      setError('Tài khoản đang bị vô hiệu hóa. Liên hệ quản trị viên để mở lại.')
+      return
+    }
+    onSignIn(String(student.studentId))
   }
 
   function submitActivation(event) {
     event.preventDefault()
-    const code = studentCode.trim()
+    const code = identifier.trim()
     if (!code || !activationCode.trim()) {
       setError('Nhập MSSV và mã kích hoạt.')
       return
@@ -78,165 +159,241 @@ export default function StudentLogin({ students, studentPasswords, onSignIn, onM
       setError(result.error)
       return
     }
-    toggleActivation(false)
-    setNotice('Đã kích hoạt tài khoản mẫu. Đăng nhập bằng mật khẩu bạn vừa đặt. Tải lại trang sẽ khôi phục dữ liệu mẫu.')
+    const activatedCode = code
+    backToLogin()
+    setIdentifier(activatedCode)
+    setNotice('Đã kích hoạt tài khoản. Đăng nhập bằng mật khẩu bạn vừa đặt.')
   }
 
-  const pageTitle = showPasswordReset ? 'Quên mật khẩu'
-    : showActivation ? (activationVerified ? 'Đặt mật khẩu lần đầu' : 'Kích hoạt tài khoản mẫu')
-    : showCredentials ? 'Đăng nhập ' + (isManagement ? managementAccount.label : 'sinh viên') : 'Chọn loại tài khoản'
+  function fillDemoStudent(student) {
+    setView('login')
+    setAccountType('student')
+    setIdentifier(student.studentCode)
+    setPassword(demoPassword)
+    setShowPassword(false)
+    clearMessages()
+    submitRef.current?.focus()
+  }
 
-  function submit(event) {
-    event.preventDefault()
-    const code = studentCode.trim()
-    if (!code || !password) {
-      setError(isManagement ? 'Nhập tên đăng nhập và mật khẩu.' : 'Nhập MSSV và mật khẩu.')
-      return
-    }
-    if (isManagement) {
-      setError(onManagementSignIn(managementRole, code, password))
-      return
-    }
-    const student = students.find((item) => item.studentCode === code)
-    if (student && getStudentAccountStatus(student) === 'pending') {
-      setError('Tài khoản đang chờ kích hoạt. Hãy dùng mã được cấp để kích hoạt và tự đặt mật khẩu trước khi đăng nhập.')
-      return
-    }
-    if (!student?.userId || password !== (studentPasswords[student.studentId] ?? demoPassword)) {
-      setError('MSSV hoặc mật khẩu mẫu không đúng.')
-      return
-    }
-    if (student.accountDisabled) {
-      setError('Tài khoản sinh viên mẫu đang bị vô hiệu hóa.')
-      return
-    }
-    onSignIn(String(student.studentId))
+  function fillDemoManagement(role) {
+    setView('login')
+    setAccountType('management')
+    setIdentifier(demoManagementAccounts[role].username)
+    setPassword(demoPassword)
+    setShowPassword(false)
+    clearMessages()
+    submitRef.current?.focus()
+  }
+
+  function fillDemoActivation(student) {
+    setView('activation')
+    setAccountType('student')
+    setIdentifier(student.studentCode)
+    setActivationCode(demoStudentActivation.activationCode)
+    setActivationVerified(false)
+    setInitialPassword('')
+    setInitialPasswordConfirmation('')
+    clearMessages()
   }
 
   return (
-    <main className="portal-auth-screen">
+    <main className="portal-auth-screen portal-auth-screen--split">
       {/* §6.10: the reset form is a view of this same screen and renders the
           toggle itself, so exactly one toggle is on screen at a time. */}
-      {!showPasswordReset && <ThemeToggleButton />}
-      <section className="portal-auth-card" aria-labelledby="student-login-title">
-        <div className="portal-auth-header">
-          <span className="portal-logo-chip portal-auth-logo">
-            <img src={hutechLogo} className="portal-auth-logo__img" alt="HUTECH" width="927" height="234" />
+      {view !== 'reset' && <ThemeToggleButton />}
+      <aside className="portal-auth-brand" aria-label="Giới thiệu Student Cert Hub">
+        <div className="portal-auth-brand__identity">
+          <span className="portal-logo-chip portal-auth-brand__logo">
+            <img src={hutechLogo} alt="HUTECH" width="927" height="234" fetchPriority="high" />
           </span>
-          <p className="portal-auth-eyebrow">Student Cert Hub · Bản xem thử</p>
-          <h1 id="student-login-title" className="portal-auth-title">{pageTitle}</h1>
-          <p className="portal-auth-description">
-            {showPasswordReset ? 'Đặt lại mật khẩu tài khoản sinh viên mẫu.'
-              : showActivation ? (activationVerified ? 'Đặt mật khẩu cho tài khoản mẫu trong phiên này.' : 'Dùng mã mẫu để kích hoạt hồ sơ trong phiên này.')
-              : showCredentials ? 'Dùng tài khoản mẫu bên dưới.' : 'Chọn loại tài khoản để tiếp tục đăng nhập mẫu.'}
-          </p>
         </div>
-        {!showCredentials && (
-          <form onSubmit={continueToLogin}>
-            <fieldset className="mb-3">
-              <legend className="fs-6 fw-semibold">Loại tài khoản</legend>
-              {accountTypes.map((type) => (
-                <label key={type.id} className="d-flex align-items-center gap-2 border rounded-3 p-2 mb-2">
-                  <input type="radio" name="account-type" value={type.id} className="form-check-input m-0"
-                    checked={accountType === type.id}
-                    onChange={() => { setAccountType(type.id); setManagementRole('') }} />
-                  <span>{type.label}</span>
-                </label>
-              ))}
-            </fieldset>
-            {isManagement && (
-              <fieldset className="mb-3">
-                <legend className="fs-6 fw-semibold">Vai trò quản trị</legend>
-                {Object.entries(demoManagementAccounts).map(([id, account]) => (
-                  <label key={id} className="d-flex align-items-center gap-2 border rounded-3 p-2 mb-2">
-                    <input type="radio" name="management-role" value={id} className="form-check-input m-0"
-                      checked={managementRole === id} onChange={() => setManagementRole(id)} />
-                    <span>{account.label}</span>
-                  </label>
-                ))}
+        <div className="portal-auth-brand__intro">
+          <p className="portal-auth-brand__headline">Quản lý hoạt động và chứng nhận sinh viên.</p>
+          <p className="portal-auth-brand__note">Theo dõi lượt tham gia, phát hành chứng nhận điện tử và xác minh công khai trong một hệ thống.</p>
+        </div>
+        <p className="portal-auth-brand__footer">© 2012–2026 HUTECH University</p>
+      </aside>
+
+      <div className="portal-auth-pane">
+        <section className="portal-auth-card" aria-labelledby="auth-title">
+          <header className="portal-auth-header portal-auth-header--start">
+            <h1 id="auth-title" className="portal-auth-title">{viewTitles[view]}</h1>
+            <p className="portal-auth-description">{description}</p>
+          </header>
+
+          {notice && <p className="portal-auth-alert alert alert-success" role="status">{notice}</p>}
+
+          {view === 'login' && (
+            <>
+              <fieldset className="portal-auth-fieldset">
+                <legend className="visually-hidden">Loại tài khoản</legend>
+                <div className="portal-auth-tabs">
+                  {accountTypes.map((type) => (
+                    <label key={type.id} className="portal-auth-tab">
+                      <input type="radio" name="account-type" value={type.id}
+                        checked={accountType === type.id} onChange={() => chooseAccountType(type.id)} />
+                      <span>{type.label}</span>
+                    </label>
+                  ))}
+                </div>
               </fieldset>
-            )}
-            <button type="submit" className="btn btn-primary w-100" disabled={!canContinue}>Đăng nhập</button>
-          </form>
-        )}
-        {showActivation && (
-          <form onSubmit={submitActivation} noValidate>
-            {!activationVerified ? (
-              <>
-                <div className="mb-3">
-                  <label htmlFor="activation-student" className="form-label">MSSV</label>
-                  <input id="activation-student" className="form-control" inputMode="numeric" autoFocus required
-                    value={studentCode} onChange={(event) => { setStudentCode(event.target.value); setError('') }} />
+
+              <form onSubmit={submitLogin} noValidate>
+                <div className="portal-auth-field">
+                  <label htmlFor="login-identifier" className="form-label">{identifierLabel}</label>
+                  <input id="login-identifier" ref={identifierRef} name="username" className="form-control" type="text"
+                    inputMode={isManagement ? 'text' : 'numeric'} autoComplete="username" spellCheck="false"
+                    value={identifier}
+                    onChange={(event) => { setIdentifier(event.target.value); setError('') }} />
                 </div>
-                <div className="mb-3">
-                  <label htmlFor="activation-code" className="form-label">Mã kích hoạt</label>
-                  <input id="activation-code" className="form-control" autoComplete="off" required
-                    value={activationCode} onChange={(event) => { setActivationCode(event.target.value); setError('') }} />
+                <div className="portal-auth-field">
+                  <label htmlFor="login-password" className="form-label">Mật khẩu</label>
+                  <div className="portal-auth-password">
+                    <input id="login-password" name="password" className="form-control" type={showPassword ? 'text' : 'password'}
+                      autoComplete="current-password" value={password}
+                      onChange={(event) => { setPassword(event.target.value); setError('') }} />
+                    <button type="button" className="portal-auth-password__toggle"
+                      aria-label={showPassword ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'} aria-pressed={showPassword}
+                      onClick={() => setShowPassword((shown) => !shown)}>
+                      {showPassword ? (
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7"
+                          strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                          <path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.9 5.2A9.7 9.7 0 0 1 12 5c5 0 9 4.5 9 7a11 11 0 0 1-2.3 3.7M6.6 6.6A11.6 11.6 0 0 0 3 12c0 2.5 4 7 9 7a10 10 0 0 0 3.4-.6" />
+                        </svg>
+                      ) : (
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7"
+                          strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                          <path d="M3 12c0-2.5 4-7 9-7s9 4.5 9 7-4 7-9 7-9-4.5-9-7Z" />
+                          <circle cx="12" cy="12" r="2.5" />
+                        </svg>
+                      )}
+                    </button>
+                  </div>
                 </div>
-              </>
-            ) : (
-              <>
-                <p>MSSV <strong>{studentCode.trim()}</strong></p>
-                <p id="activation-password-help" className="small text-body-secondary">Dùng mật khẩu thử từ 8 đến 128 ký tự.</p>
-                <div className="mb-3">
-                  <label htmlFor="activation-password" className="form-label">Mật khẩu mới</label>
-                  <input id="activation-password" type="password" className="form-control" required autoFocus
-                    minLength={8} maxLength={128} autoComplete="new-password" aria-describedby="activation-password-help"
-                    value={initialPassword} onChange={(event) => { setInitialPassword(event.target.value); setError('') }} />
+                {error && <p ref={errorRef} tabIndex={-1} className="portal-auth-alert alert alert-danger" role="alert">{error}</p>}
+                <button ref={submitRef} type="submit" className="btn btn-primary portal-auth-submit">Đăng nhập</button>
+              </form>
+
+              {!isManagement && (
+                <div className="portal-auth-links">
+                  <button type="button" className="btn btn-link" onClick={startPasswordReset}>Quên mật khẩu?</button>
+                  <button type="button" className="btn btn-link" onClick={startActivation}>Kích hoạt tài khoản</button>
                 </div>
-                <div className="mb-3">
-                  <label htmlFor="activation-password-confirmation" className="form-label">Nhập lại mật khẩu mới</label>
-                  <input id="activation-password-confirmation" type="password" className="form-control" required maxLength={128}
-                    autoComplete="new-password" value={initialPasswordConfirmation}
-                    onChange={(event) => { setInitialPasswordConfirmation(event.target.value); setError('') }} />
-                </div>
-              </>
-            )}
-            {error && <p className="alert alert-danger py-2" role="alert">{error}</p>}
-            <button className="btn btn-primary w-100" type="submit">{activationVerified ? 'Hoàn tất kích hoạt' : 'Xác minh mã'}</button>
-            {!activationVerified && <p className="small text-body-secondary mt-3 mb-2">
-              MSSV mẫu <code>{demoStudentActivation.studentCode}</code> · Mã <code>{demoStudentActivation.activationCode}</code>
-              <span className="d-block mt-1">Nếu quản trị đã cấp lại mã, dùng mã mới được cấp.</span>
-            </p>}
-            <button type="button" className="btn btn-sm btn-link px-0" onClick={() => toggleActivation(false)}>Về đăng nhập</button>
-          </form>
-        )}
-        {showPasswordReset && (
-          <StudentPasswordReset onRequestReset={onRequestReset} onResetPassword={onResetPassword}
-            onBack={() => { setShowPasswordReset(false); setPassword(''); setError(''); setNotice('') }} />
-        )}
-        {showCredentials && !showActivation && !showPasswordReset && <>
-          {notice && <p className="alert alert-success py-2" role="status">{notice}</p>}
-          <form onSubmit={submit} noValidate>
-            <div className="mb-3">
-              <label className="form-label" htmlFor="student-login-code">{identifierLabel}</label>
-              <input id="student-login-code" className="form-control" type="text" inputMode={isManagement ? 'text' : 'numeric'}
-                autoComplete="off" required autoFocus value={studentCode}
-                onChange={(event) => { setStudentCode(event.target.value); setError('') }} />
-            </div>
-            <div className="mb-3">
-              <label className="form-label" htmlFor="student-login-password">Mật khẩu</label>
-              <input id="student-login-password" className="form-control" type="password"
-                autoComplete="off" required value={password}
-                onChange={(event) => { setPassword(event.target.value); setError('') }} />
-            </div>
-            {error && <p className="alert alert-danger py-2" role="alert">{error}</p>}
-            <button className="btn btn-primary w-100" type="submit">Đăng nhập</button>
-          </form>
-          <div className="portal-inset small text-body-secondary mt-3">
-            <div>{identifierLabel} mẫu: {isManagement ? managementAccount.username : demoStudents.map((student) => student.studentCode).join(' hoặc ')}</div>
-            <div>Mật khẩu mẫu ban đầu: <code>{demoPassword}</code>. Nếu đã tự đặt hoặc đổi trong phiên, dùng mật khẩu của bạn.</div>
-          </div>
-          <button type="button" className="btn btn-sm btn-link px-0 mt-3" onClick={goBack}>Quay lại chọn loại tài khoản</button>
-          {!isManagement && <div><button type="button" className="btn btn-sm btn-link px-0" onClick={() => toggleActivation(true)}>Kích hoạt tài khoản mẫu</button></div>}
-          {!isManagement && <div><button type="button" className="btn btn-sm btn-link px-0" onClick={() => { setShowPasswordReset(true); setError(''); setPassword('') }}>Quên mật khẩu?</button></div>}
-        </>}
-        <div className="d-flex flex-column align-items-center gap-2 mt-3">
-          <a href="#tra-cuu" className="small">Tra cứu chứng nhận</a>
-          <button type="button" className="btn btn-sm btn-link" onClick={onPreview}>Chọn hồ sơ xem thử</button>
-          {adminPreviewAvailable && <a href="#admin" className="small">Quay lại quản trị</a>}
-        </div>
-      </section>
+              )}
+            </>
+          )}
+
+          {view === 'activation' && (
+            <form onSubmit={submitActivation} noValidate>
+              {!activationVerified ? (
+                <>
+                  <div className="portal-auth-field">
+                    <label htmlFor="activation-identifier" className="form-label">MSSV</label>
+                    <input id="activation-identifier" ref={activationIdentifierRef} name="studentCode" className="form-control"
+                      inputMode="numeric" required autoComplete="username" spellCheck="false" value={identifier}
+                      onChange={(event) => { setIdentifier(event.target.value); setError('') }} />
+                  </div>
+                  <div className="portal-auth-field">
+                    <label htmlFor="activation-code" className="form-label">Mã kích hoạt</label>
+                    <input id="activation-code" name="activationCode" className="form-control" autoComplete="one-time-code" spellCheck="false"
+                      required aria-describedby="activation-code-help" value={activationCode}
+                      onChange={(event) => { setActivationCode(event.target.value); setError('') }} />
+                    <p id="activation-code-help" className="portal-auth-help">Mã có thời hạn và dùng một lần. Liên hệ quản trị viên nếu chưa nhận được mã.</p>
+                  </div>
+                </>
+              ) : (
+                <>
+                  <p className="portal-auth-verified">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"
+                      strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6" /></svg>
+                    Đã xác minh mã cho MSSV <strong>{identifier.trim()}</strong>
+                  </p>
+                  <p id="activation-password-help" className="portal-auth-help">Mật khẩu từ 8 đến 128 ký tự.</p>
+                  <div className="portal-auth-field">
+                    <label htmlFor="activation-password" className="form-label">Mật khẩu mới</label>
+                    <input id="activation-password" ref={activationPasswordRef} name="newPassword" type="password" className="form-control" required
+                      minLength={8} maxLength={128} autoComplete="new-password" aria-describedby="activation-password-help"
+                      value={initialPassword} onChange={(event) => { setInitialPassword(event.target.value); setError('') }} />
+                  </div>
+                  <div className="portal-auth-field">
+                    <label htmlFor="activation-password-confirmation" className="form-label">Nhập lại mật khẩu mới</label>
+                    <input id="activation-password-confirmation" name="confirmPassword" type="password" className="form-control" required maxLength={128}
+                      autoComplete="new-password" value={initialPasswordConfirmation}
+                      onChange={(event) => { setInitialPasswordConfirmation(event.target.value); setError('') }} />
+                  </div>
+                </>
+              )}
+              {error && <p ref={errorRef} tabIndex={-1} className="portal-auth-alert alert alert-danger" role="alert">{error}</p>}
+              <button type="submit" className="btn btn-primary portal-auth-submit">
+                {activationVerified ? 'Hoàn tất kích hoạt' : 'Xác minh mã'}
+              </button>
+              <div className="portal-auth-links">
+                <button type="button" className="btn btn-link" onClick={backToLogin}>Về đăng nhập</button>
+              </div>
+            </form>
+          )}
+
+          {view === 'reset' && (
+            <StudentPasswordReset onRequestReset={onRequestReset} onResetPassword={onResetPassword} onBack={backToLogin} />
+          )}
+
+          {view !== 'reset' && (
+            <details className="portal-auth-demo">
+              <summary>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"
+                  strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
+                Tài khoản dùng thử
+              </summary>
+              <p className="portal-auth-demo__note">
+                Chạy trong trình duyệt, không gọi máy chủ. Mật khẩu chung <code>{demoPassword}</code>.
+              </p>
+              <ul className="portal-auth-demo__list">
+                {demoStudents.map((student) => (
+                  <li key={student.studentId} className="portal-auth-demo__row">
+                    <span className="portal-auth-demo__who">
+                      <span className="portal-auth-demo__role">Sinh viên</span>
+                      <span className="portal-auth-demo__id">{student.studentCode}</span>
+                      <span className="portal-auth-demo__name">{student.fullName}</span>
+                    </span>
+                    <button type="button" className="btn btn-sm btn-outline-secondary"
+                      aria-label={'Điền tài khoản ' + student.studentCode}
+                      onClick={() => fillDemoStudent(student)}>Điền</button>
+                  </li>
+                ))}
+                {Object.entries(demoManagementAccounts).map(([role, account]) => (
+                  <li key={role} className="portal-auth-demo__row">
+                    <span className="portal-auth-demo__who">
+                      <span className="portal-auth-demo__role">{account.label}</span>
+                      <span className="portal-auth-demo__id">{account.username}</span>
+                    </span>
+                    <button type="button" className="btn btn-sm btn-outline-secondary"
+                      aria-label={'Điền tài khoản ' + account.username}
+                      onClick={() => fillDemoManagement(role)}>Điền</button>
+                  </li>
+                ))}
+                {demoPendingStudent && (
+                  <li className="portal-auth-demo__row">
+                    <span className="portal-auth-demo__who">
+                      <span className="portal-auth-demo__role">Chờ kích hoạt</span>
+                      <span className="portal-auth-demo__id">{demoPendingStudent.studentCode}</span>
+                      <span className="portal-auth-demo__name">Mã {demoStudentActivation.activationCode}</span>
+                    </span>
+                    <button type="button" className="btn btn-sm btn-outline-secondary"
+                      aria-label={'Điền mã kích hoạt ' + demoPendingStudent.studentCode}
+                      onClick={() => fillDemoActivation(demoPendingStudent)}>Điền mã</button>
+                  </li>
+                )}
+              </ul>
+              <div className="portal-auth-demo__footer">
+                <button type="button" className="btn btn-link" onClick={onPreview}>Xem cổng sinh viên với hồ sơ mẫu</button>
+                {adminPreviewAvailable && <a className="btn btn-link" href="#admin">Mở khu quản trị (bỏ qua đăng nhập)</a>}
+              </div>
+            </details>
+          )}
+
+          <a className="portal-auth-verify" href="#tra-cuu">Tra cứu chứng nhận công khai</a>
+        </section>
+      </div>
     </main>
   )
 }

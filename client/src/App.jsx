@@ -83,7 +83,7 @@ export default function App() {
   const adminLocked = Boolean(managementAccounts.find((account) => account.accountId === 'admin')?.disabled)
   const [superAdminSection, setSuperAdminSection] = useState('accounts')
   const inSuperAdmin = previewLocation === '#quan-tri-mau' && managementRole === 'superAdmin'
-  const showStudentPreview = previewLocation === '#sinh-vien'
+  const showStudentPreview = previewLocation === '' || previewLocation === '#sinh-vien'
     || (previewLocation === '#quan-tri-mau' && !managementRole)
     || (managementAccount?.disabled)
     || (adminLocked && !managementAccount && !inSuperAdmin)
