@@ -34,3 +34,7 @@ Thumbs.db
 DESIGN.md
 docs/superpowers/
 .superpowers/
+
+# Công cụ agent (skill local, không commit)
+.agents/
+skills-lock.json
