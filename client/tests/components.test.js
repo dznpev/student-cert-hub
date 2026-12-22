@@ -873,14 +873,13 @@ describe('cổng sinh viên và màn hình độc lập', () => {
     }
   })
 
-  // R127: the four screens share one page-token background, one token card and
-  // the white logo chip the brand blue needs (§8.3).
-  it('màn hình độc lập dùng nền trang, card token và hộp logo trắng', () => {
+  // The standalone auth screens share a page-token background and token card.
+  // Sign-in has a separate brand column; the other screens keep the white chip.
+  it('màn hình độc lập dùng nền trang và card token', () => {
     for (const page of authScreens) {
       const src = pageSrc(page)
       expect(src, page).toContain('portal-auth-screen')
       expect(src, page).toContain('portal-auth-card')
-      expect(src, page).toContain('portal-logo-chip')
       // The legacy surface classes are gone; element ids such as
       // `student-login-code` are field wiring and stay.
       for (const legacy of ['student-login-screen', 'student-login-card', 'student-login-logo']) {
@@ -888,6 +887,8 @@ describe('cổng sinh viên và màn hình độc lập', () => {
       }
       expect(src, page).not.toContain('rounded-4')
     }
+    expect(pageSrc('StudentAccountLink.jsx')).toContain('portal-logo-chip')
+    expect(pageSrc('CertificateVerification.jsx')).toContain('portal-logo-chip')
 
     const css = componentsCss()
     expect(css).toMatch(/\.portal-auth-screen\s*\{[^}]*background:\s*var\(--ws-page-bg\)/)
@@ -1144,6 +1145,10 @@ describe('cổng sinh viên và màn hình độc lập', () => {
     // the sample logins sit behind a disclosure instead of inline debug text.
     const signedOut = render()
     expect(signedOut).toContain('portal-auth-card')
+    expect(signedOut).toMatch(/<source\b[^>]*media="\(max-width: 767\.98px\)"[^>]*srcSet="[^"]*hutech-mark\.png"/i)
+    expect(signedOut).toMatch(/<img\b[^>]*src="[^"]*hutech-logo\.png"[^>]*alt="HUTECH/)
+    expect(signedOut).not.toContain('portal-logo-chip')
+    expect(signedOut).toContain('© 2012–2026 HUTECH University. All rights reserved | Version 1.0')
     expect(signedOut).toContain('Dùng MSSV và mật khẩu được cấp.')
     expect(signedOut).toMatch(/autocomplete="username"/i)
     expect(signedOut).toMatch(/autocomplete="current-password"/i)
@@ -1181,7 +1186,7 @@ describe('cổng sinh viên và màn hình độc lập', () => {
 
   // The sign-in screen is the product's first surface: a brand column carrying
   // the product identity and a form column at the 440px auth width. The column
-  // is only folded in at >=992px, and no rule in the block hard-codes a colour.
+  // is only folded in at >=768px, and no rule in the block hard-codes a colour.
   it('màn hình đăng nhập có cột thương hiệu và form 440px, không màu thô', () => {
     const css = componentsCss()
     expect(css).toMatch(/\.portal-auth-brand\s*\{[^}]*background-color:\s*var\(--ws-brand-surface\)/)

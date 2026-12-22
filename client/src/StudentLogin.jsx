@@ -1,6 +1,8 @@
 import { getStudentAccountStatus } from './studentAccountStatuses.js'
 import { useEffect, useRef, useState } from 'react'
+import hutechCampus from './assets/hutech-campus.jpg'
 import hutechLogo from './assets/hutech-logo.png'
+import hutechMark from './assets/hutech-mark.png'
 import { demoManagementAccounts } from './demoManagementAccounts.js'
 import { demoStudentActivation } from './demoStudentActivation.js'
 import StudentPasswordReset from './StudentPasswordReset.jsx'
@@ -201,17 +203,19 @@ export default function StudentLogin({ students, studentPasswords, onSignIn, onM
       {/* §6.10: the reset form is a view of this same screen and renders the
           toggle itself, so exactly one toggle is on screen at a time. */}
       {view !== 'reset' && <ThemeToggleButton />}
-      <aside className="portal-auth-brand" aria-label="Giới thiệu Student Cert Hub">
-        <div className="portal-auth-brand__identity">
-          <span className="portal-logo-chip portal-auth-brand__logo">
-            <img src={hutechLogo} alt="HUTECH" width="927" height="234" fetchPriority="high" />
-          </span>
-        </div>
+      <aside className="portal-auth-brand" aria-labelledby="auth-brand-title">
+        <picture className="portal-auth-brand__logo">
+          <source media="(max-width: 767.98px)" srcSet={hutechMark} width="180" height="180" />
+          <img src={hutechLogo} alt="HUTECH – Đại học Công nghệ TP.HCM" width="927" height="234" fetchPriority="high" />
+        </picture>
         <div className="portal-auth-brand__intro">
-          <p className="portal-auth-brand__headline">Quản lý hoạt động và chứng nhận sinh viên.</p>
-          <p className="portal-auth-brand__note">Theo dõi lượt tham gia, phát hành chứng nhận điện tử và xác minh công khai trong một hệ thống.</p>
+          <p id="auth-brand-title" className="portal-auth-brand__headline">Cổng chứng&nbsp;nhận sinh viên</p>
+          <p className="portal-auth-brand__note">Theo dõi hoạt động đã tham gia, xem chứng nhận được cấp và xác minh chứng nhận trực tuyến.</p>
         </div>
-        <p className="portal-auth-brand__footer">© 2012–2026 HUTECH University</p>
+        <figure className="portal-auth-brand__campus">
+          <img src={hutechCampus} alt="Dãy cờ nhiều màu trước tòa nhà HUTECH" width="720" height="539" loading="lazy" />
+          <figcaption>Một góc sân trường HUTECH</figcaption>
+        </figure>
       </aside>
 
       <div className="portal-auth-pane">
@@ -394,6 +398,9 @@ export default function StudentLogin({ students, studentPasswords, onSignIn, onM
           <a className="portal-auth-verify" href="#tra-cuu">Tra cứu chứng nhận công khai</a>
         </section>
       </div>
+      <footer className="portal-auth-brand__footer">
+        © 2012–2026 HUTECH University. All rights reserved | Version 1.0
+      </footer>
     </main>
   )
 }

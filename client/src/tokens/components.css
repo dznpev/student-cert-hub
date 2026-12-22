@@ -2398,23 +2398,23 @@ select.fld {
 /* Sign-in — institutional split layout -------------------------------------
  * The sign-in screen is the first surface a visitor meets, so it states what
  * the product is instead of listing demo credentials in the form. The brand
- * column carries the university wordmark and the product statement; the form
- * column stays quiet. Below 768px the brand
- * column collapses to a 72px band so the form is what a phone shows first.
+ * column carries the university wordmark, the product statement and a campus
+ * photo. Below 768px the shield and title form a compact band above the form.
  */
 
 .portal-auth-screen--split {
   padding: 0;
   place-items: stretch;
   grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto;
   background-color: var(--ws-page-bg);
 }
 
 .portal-auth-brand {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: var(--ws-s4) var(--ws-s5);
+  gap: var(--ws-s4);
+  min-height: 72px;
   padding: calc(var(--ws-s4) + env(safe-area-inset-top, 0px)) calc(var(--ws-s6) + 44px) var(--ws-s4) var(--ws-s6);
   background-color: var(--ws-brand-surface);
   color: var(--ws-on-brand);
@@ -2426,21 +2426,22 @@ select.fld {
   touch-action: manipulation;
 }
 
-.portal-auth-brand__identity {
-  display: flex;
-  align-items: center;
-  gap: var(--ws-s4);
+.portal-auth-brand__intro {
   min-width: 0;
+}
+
+.portal-auth-brand__logo {
+  flex: none;
 }
 
 .portal-auth-brand__logo img {
   display: block;
-  width: 8rem;
+  width: var(--ws-s9);
   height: auto;
 }
 
-.portal-auth-brand__intro,
-.portal-auth-brand__footer {
+.portal-auth-brand__note,
+.portal-auth-brand__campus {
   display: none;
 }
 
@@ -2751,14 +2752,11 @@ select.fld {
 }
 
 .portal-auth-brand__headline {
-  margin: 0 0 var(--ws-s3);
-  color: var(--ws-on-brand);
+  margin: 0;
   font-family: var(--ws-font-head);
-  font-size: var(--ws-t-h2);
+  font-size: var(--ws-t-h4);
   font-weight: 600;
-  line-height: 1.33;
-  letter-spacing: -0.01em;
-  text-wrap: balance;
+  line-height: 1.45;
 }
 
 .portal-auth-brand__note {
@@ -2770,55 +2768,77 @@ select.fld {
   text-wrap: pretty;
 }
 
-.portal-auth-brand__footer {
+.portal-auth-brand__campus {
+  width: 100%;
   margin: 0;
   color: var(--ws-on-brand-muted);
   font-size: var(--ws-t-caption);
   line-height: 1.5;
 }
 
-/* The split layout is declared after every base rule in this section so its
-   `display: block` and auto margins win over the mobile band without a second
-   specificity layer. */
+.portal-auth-brand__campus img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--ws-r-card);
+}
+
+.portal-auth-brand__campus figcaption {
+  margin-top: var(--ws-s3);
+}
+
+.portal-auth-brand__footer {
+  padding: var(--ws-s5) var(--ws-s6);
+  border-top: 1px solid var(--ws-line);
+  color: var(--ws-fg-2);
+  text-align: center;
+  text-wrap: balance;
+  font-size: var(--ws-t-caption);
+  line-height: 1.5;
+}
+
 @media (min-width: 768px) {
   .portal-auth-screen--split {
     grid-template-columns: minmax(20rem, 27rem) minmax(0, 1fr);
+    grid-template-rows: 1fr auto;
+  }
+
+  .portal-auth-screen--split .portal-auth-pane {
+    grid-column: 2;
+    grid-row: 1 / 3;
   }
 
   .portal-auth-brand {
     flex-direction: column;
     align-items: flex-start;
-    justify-content: flex-start;
     gap: var(--ws-s7);
-    padding: var(--ws-s9) var(--ws-s8) var(--ws-s7);
-  }
-
-  /* The statement sits directly under the wordmark; the logo/hero treatment
-     of this column is a separate design pass (see the follow-up prompt). */
-  .portal-auth-brand__intro {
-    width: 100%;
-    margin-top: 0;
-  }
-
-  .portal-auth-brand__identity {
-    flex-direction: column;
-    align-items: flex-start;
+    padding: var(--ws-s9) var(--ws-s8) 0;
   }
 
   .portal-auth-brand__logo img {
-    width: 11rem;
+    width: 14rem;
   }
 
-  .portal-auth-brand__intro,
-  .portal-auth-brand__footer {
+  .portal-auth-brand__note,
+  .portal-auth-brand__campus {
     display: block;
   }
 
   .portal-auth-brand__headline {
+    margin-bottom: var(--ws-s3);
     font-size: var(--ws-t-h1);
+    line-height: 1.33;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
   }
 
   .portal-auth-brand__footer {
-    margin-top: auto;
+    padding: var(--ws-s7) var(--ws-s8);
+    border: 0;
+    background-color: var(--ws-brand-surface);
+    color: var(--ws-on-brand-muted);
+    text-align: start;
   }
 }
