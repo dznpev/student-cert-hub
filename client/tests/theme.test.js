@@ -41,8 +41,8 @@ describe('chế độ tối', () => {
     expect(read('ThemeProvider.jsx')).not.toContain('prefers-color-scheme')
   })
 
-  it('nền trang chế độ tối dùng navy #0c1524 qua token', () => {
-    expect(read('tokens/index.css')).toContain('--bs-body-bg: #0c1524')
+  it('nền trang chế độ tối dùng graphite #0b0f14 qua token', () => {
+    expect(read('tokens/index.css')).toContain('--bs-body-bg: #0b0f14')
   })
 
   it('focus ring ở chế độ tối dùng màu chữ xanh sáng', () => {

@@ -239,7 +239,7 @@ describe('component dùng chung', () => {
     // The hex boundary rejects an 8-digit value (an alpha byte), so a translucent
     // #fffffff5 cannot satisfy the opaque-token requirement.
     expect(light[1]).toMatch(/--ws-panel-solid:\s*#ffffff(?![\da-fA-F])/)
-    expect(dark[1]).toMatch(/--ws-panel-solid:\s*#141f31/)
+    expect(dark[1]).toMatch(/--ws-panel-solid:\s*#131920/)
   })
 
   it('mười hai vùng cuộn bảng có aria-label riêng biệt', () => {
@@ -1184,7 +1184,7 @@ describe('cổng sinh viên và màn hình độc lập', () => {
   // is only folded in at >=992px, and no rule in the block hard-codes a colour.
   it('màn hình đăng nhập có cột thương hiệu và form 440px, không màu thô', () => {
     const css = componentsCss()
-    expect(css).toMatch(/\.portal-auth-brand\s*\{[^}]*background-color:\s*var\(--ws-hutech\)/)
+    expect(css).toMatch(/\.portal-auth-brand\s*\{[^}]*background-color:\s*var\(--ws-brand-surface\)/)
     expect(css).toMatch(/\.portal-auth-screen--split\s*\{[^}]*grid-template-columns:\s*minmax\(20rem, 27rem\)/)
     expect(css).toMatch(/\.portal-auth-demo\s*\{[^}]*border-top:\s*1px solid var\(--ws-line\)/)
     const splitBlock = css.slice(css.indexOf('.portal-auth-screen--split'))

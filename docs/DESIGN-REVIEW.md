@@ -587,3 +587,30 @@ StudentCertHub đã đủ nền tảng để thành một cổng dịch vụ đ�
 Chốt cho sản phẩm: Noto Sans + Be Vietnam Pro · màu `#00529C` · nền `#F5F7FA` + card trắng · body 16/24 · bảng 14/21 hàng 52 · nút & input 44 radius 8 · card 12 padding 20–24 viền 1px · lưới 12 cột gutter 24, section 32 · hiệu ứng nhẹ ≤220ms.
 
 Đích đến: sinh viên tra cứu chứng nhận nhanh trên điện thoại, cán bộ xử lý hàng trăm hồ sơ mỗi ngày mà không mỏi mắt, nhà tuyển dụng tin kết quả xác minh ngay lần truy cập đầu.
+
+---
+
+## 8. Cập nhật 22/12/2026 — chốt dark mode "Graphite" và mặt thương hiệu
+
+Bảng màu tối đã chốt: bề mặt trung tính (gần xám), xanh HUTECH `#00529C` chỉ còn là màu hành động. Nguồn chuẩn: `client/src/tokens/index.css`; cổng kiểm tra: `client/scripts/check-contrast.mjs` (chạy trong `npm test`).
+
+| Token | Light | Dark | Ghi chú |
+|---|---|---|---|
+| `--ws-page-bg` | `#F5F7FA` | `#0B0F14` | nền trang |
+| `--ws-panel` / `--ws-panel-solid` | `#FFFFFF` | `#131920` | card, panel |
+| `--ws-tile` | `#FFFFFF` | `#18202A` | tile KPI |
+| `--ws-sidebar` | `#FFFFFF` | `#0E1319` | sidebar |
+| `--ws-chip-bg` | `#EDF1F6` | `#1C2530` | chip, inset |
+| `--ws-fg` | `#0F172A` | `#E8EDF4` | chữ chính |
+| `--ws-fg-2` | `#4A5768` | `#AEBBCC` | chữ phụ |
+| `--ws-muted` | `#556274` | `#8997A7` | chữ mờ |
+| `--ws-line` | `#E4EAF3` | `#273140` | hairline |
+| `--ws-control` | `#708197` | `#6B7C90` | viền control |
+| `--ws-hutech-text` / `--ws-focus` | `#00529C` | `#6DBDED` | link, focus |
+| `--ws-brand-surface` | `#0A2A4A` | `#0B1E31` | cột thương hiệu trang đăng nhập |
+
+Tương phản dark trên panel `#131920`: chữ chính `#E8EDF4` 15,03:1 · phụ `#AEBBCC` 9,07:1 · mờ `#8997A7` 5,93:1 · link/focus `#6DBDED` 8,55:1 · viền control `#6B7C90` 4,14:1. Trên brand surface: `#FFFFFF` 14,55:1 (light) / 16,88:1 (dark); `#D6E5F4` 11,35:1 / 13,16:1. Nút chính vẫn trắng trên `#00529C` (7,82:1).
+
+**Vì sao bỏ navy bão hoà:** bản cũ dùng `#0C1524 / #141F31 / #1C2942` — ba bề mặt ám xanh nhưng khác hue, panel chỉ hơn nền ~1,2:1 nên card không đọc ra card, và cột brand `#00529C` sáng chói trên nền gần đen. Graphite tách bạch ba cấp bề mặt, giữ xanh thương hiệu cho hành động.
+
+**Việc còn mở (tách phiên riêng):** khối logo và nửa dưới cột thương hiệu ở trang đăng nhập (`client/src/StudentLogin.jsx`). Chip logo bo tròn và watermark khiên đã bị đánh giá là chưa đạt; **không thay đổi bảng màu đã chốt** khi xử lý.

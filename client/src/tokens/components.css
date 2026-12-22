@@ -2416,7 +2416,7 @@ select.fld {
   align-items: center;
   gap: var(--ws-s4) var(--ws-s5);
   padding: calc(var(--ws-s4) + env(safe-area-inset-top, 0px)) calc(var(--ws-s6) + 44px) var(--ws-s4) var(--ws-s6);
-  background-color: var(--ws-hutech);
+  background-color: var(--ws-brand-surface);
   color: var(--ws-on-brand);
 }
 
@@ -2793,6 +2793,13 @@ select.fld {
     padding: var(--ws-s9) var(--ws-s8) var(--ws-s7);
   }
 
+  /* The statement sits directly under the wordmark; the logo/hero treatment
+     of this column is a separate design pass (see the follow-up prompt). */
+  .portal-auth-brand__intro {
+    width: 100%;
+    margin-top: 0;
+  }
+
   .portal-auth-brand__identity {
     flex-direction: column;
     align-items: flex-start;
@@ -2805,6 +2812,10 @@ select.fld {
   .portal-auth-brand__intro,
   .portal-auth-brand__footer {
     display: block;
+  }
+
+  .portal-auth-brand__headline {
+    font-size: var(--ws-t-h1);
   }
 
   .portal-auth-brand__footer {

@@ -213,7 +213,7 @@ describe('bản chuẩn hoá giao diện institutional modern', () => {
     expect(root().get('--ws-panel-solid')).toBe('#ffffff')
     expect(root().get('--ws-sidebar')).toBe('#ffffff')
     expect(root().get('--ws-page-bg')).toBe('#f5f7fa')
-    expect(dark().get('--ws-page-bg')).toBe('#0c1524')
+    expect(dark().get('--ws-page-bg')).toBe('#0b0f14')
   })
 
   it('cỡ chữ không dưới 12px; body 16px, bảng 14px, badge 13px', () => {

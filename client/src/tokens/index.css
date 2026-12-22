@@ -25,10 +25,13 @@
   --ws-hutech-l: #e6f0f9;
   --ws-hutech-border: #b9cee4;
   --ws-on-brand: #ffffff;
-  /* Secondary text on the brand surface. The brand panel is #00529c in both
-     themes, so this pair is declared with the same value in both blocks
-     instead of following --ws-fg-2, which flips with the theme. */
+  /* Secondary text on the brand surface. The brand column is not the theme
+     canvas, so this pair is declared in both blocks with the same value; it
+     keeps >=9:1 on both navy shades. */
   --ws-on-brand-muted: #d6e5f4;
+  /* The brand column's own surface: a deep navy that lets the HUTECH blue
+     stay the accent instead of covering a third of the screen in it. */
+  --ws-brand-surface: #0a2a4a;
 
   /* Status hues (chip backgrounds are the -l variants) */
   --ws-accent: #b53c0b;
@@ -232,10 +235,11 @@
   /* Brand - --ws-hutech stays the button/background blue; blue TEXT on a dark
      surface must use --ws-hutech-text (#00529c is only 2.12:1 on dark). */
   --ws-hutech-text: #6dbded;
-  --ws-hutech-l: #12283f;
+  --ws-hutech-l: #10263c;
   --ws-hutech-border: #3d6a99;
   --ws-on-brand: #ffffff;
   --ws-on-brand-muted: #d6e5f4;
+  --ws-brand-surface: #0b1e31;
 
   /* Status hues — chip text needs the lighter -text variants on dark chips */
   --ws-accent-d: #8f2f09;
@@ -265,34 +269,36 @@
 
   /* The mark inside a checked control, in the dark panel ink: it sits on the
      light --ws-hutech-text fill, where a white mark would be 2.07:1. */
-  --ws-check-mark: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath fill='none' stroke='%23141f31' stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='m6 10 3 3 6-6'/%3e%3c/svg%3e");
-  --ws-radio-mark: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='2' fill='%23141f31'/%3e%3c/svg%3e");
+  --ws-check-mark: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath fill='none' stroke='%23131920' stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='m6 10 3 3 6-6'/%3e%3c/svg%3e");
+  --ws-radio-mark: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='2' fill='%23131920'/%3e%3c/svg%3e");
   /* The switch knob inverts with the track: the checked track is the light
      --ws-hutech-text, so the knob is the panel ink (7.99:1). */
-  --ws-switch-knob: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='%23141f31'/%3e%3c/svg%3e");
+  --ws-switch-knob: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='%23131920'/%3e%3c/svg%3e");
   --ws-switch-knob-focus: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='%236dbded'/%3e%3c/svg%3e");
-  --ws-select-arrow: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23b3c1d3' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+  --ws-select-arrow: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23aebbcb' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
 
-  /* Surfaces and text — a flat navy canvas, no decorative radial glow. */
-  --ws-page-bg: #0c1524;
-  --ws-panel: #141f31;
-  --ws-panel-solid: #141f31;
-  --ws-tile: #18242f;
-  --ws-sidebar: #101d2e;
-  --ws-chip-bg: #1c2942;
-  --ws-fg: #e8eef6;
-  --ws-fg-2: #b3c1d3;
-  --ws-muted: #8fa0b5;
-  --ws-line: #304159;
-  --ws-control: #6b7d93;
-  --ws-control-idle: #7b8ca2;
+  /* Surfaces and text — graphite with a cool tint. The navy is reserved for
+     the brand panel; large surfaces stay near-neutral so the blue actions read
+     as accents instead of tinting the whole screen. */
+  --ws-page-bg: #0b0f14;
+  --ws-panel: #131920;
+  --ws-panel-solid: #131920;
+  --ws-tile: #18202a;
+  --ws-sidebar: #0e1319;
+  --ws-chip-bg: #1c2530;
+  --ws-fg: #e8edf4;
+  --ws-fg-2: #aebbcb;
+  --ws-muted: #8997a7;
+  --ws-line: #273140;
+  --ws-control: #6b7c90;
+  --ws-control-idle: #7a8b9f;
 
   /* Interaction states */
-  --ws-row-hover: #1c2942;
-  --ws-row-selected: #12283f;
+  --ws-row-hover: #18202a;
+  --ws-row-selected: #10243a;
   --ws-row-selected-bar: #6dbded;
-  --ws-disabled-bg: #1c2942;
-  --ws-disabled-fg: #8fa0b5;
+  --ws-disabled-bg: #1c2530;
+  --ws-disabled-fg: #8997a7;
 
   /* Elevation */
   --ws-shadow-panel: 0 1px 3px rgb(0 0 0 / 0.24);
@@ -306,8 +312,8 @@
   --ws-chart-4: #c5a3ff;
   --ws-chart-5: #f0e442;
   --ws-chart-6: #cc79a7;
-  --ws-chart-grid: #304159;
-  --ws-chart-axis: #b3c1d3;
+  --ws-chart-grid: #273140;
+  --ws-chart-axis: #aebbcb;
 
   /* Focus */
   --ws-focus: #6dbded;
@@ -320,12 +326,12 @@
      the rgb triple must name the same blue. */
   --bs-link-color-rgb: 109, 189, 237;
   --bs-body-color: var(--ws-fg);
-  --bs-body-bg: #0c1524;
+  --bs-body-bg: #0b0f14;
   --bs-emphasis-color: var(--ws-fg);
   --bs-secondary-color: var(--ws-fg-2);
-  --bs-secondary-bg: #1c2942;
+  --bs-secondary-bg: #1c2530;
   --bs-tertiary-color: var(--ws-muted);
-  --bs-tertiary-bg: #1c2942;
+  --bs-tertiary-bg: #1c2530;
   --bs-border-color: var(--ws-line);
   /* Both bridge variables are declared in the dark block too: a value that
      lives only in :root silently keeps the light colour when the theme flips. */
@@ -338,7 +344,7 @@
   --bs-danger-rgb: 252, 165, 138;
   --bs-success-rgb: 110, 231, 168;
   --bs-table-striped-bg: transparent;
-  --bs-table-hover-bg: #18242f;
+  --bs-table-hover-bg: #18202a;
 }
 
 /* Touch screens get the 44px target (WCAG 2.5.8 asks for 24px; the product

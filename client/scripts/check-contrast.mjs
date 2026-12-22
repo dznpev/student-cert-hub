@@ -230,6 +230,10 @@ const PAIRS = [
   // theme. The specimen sits on the darker brand shade.
   { mode: 'light', fg: '--ws-on-brand-muted', bg: '--ws-hutech', name: 'on-brand muted' },
   { mode: 'dark', fg: '--ws-on-brand-muted', bg: '--ws-hutech', name: 'on-brand muted' },
+  { mode: 'light', fg: '--ws-on-brand', bg: '--ws-brand-surface', name: 'brand surface' },
+  { mode: 'dark', fg: '--ws-on-brand', bg: '--ws-brand-surface', name: 'brand surface' },
+  { mode: 'light', fg: '--ws-on-brand-muted', bg: '--ws-brand-surface', name: 'brand surface muted' },
+  { mode: 'dark', fg: '--ws-on-brand-muted', bg: '--ws-brand-surface', name: 'brand surface muted' },
   { mode: 'light', fg: '--ws-on-brand', bg: '--ws-hutech-d', name: 'specimen code on brand shade' },
   { mode: 'dark', fg: '--ws-on-brand', bg: '--ws-hutech-d', name: 'specimen code on brand shade' },
   // The switch knob (W1) is a non-text control, so it is held to 3:1 against
