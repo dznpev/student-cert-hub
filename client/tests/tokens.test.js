@@ -198,7 +198,7 @@ describe('tokens/index.css', () => {
   })
 })
 
-// Bản chuẩn hoá 22/12/2026 (docs/DESIGN-REVIEW.md): nền phẳng, chữ đọc được cho
+// Bản chuẩn hoá 22/12/2026: nền phẳng, chữ đọc được cho
 // mọi lứa tuổi, nhịp 4pt và radius tiết chế. Các kiểm tra dưới đây khoá ĐÚNG
 // giá trị đã chốt, không chỉ sự tồn tại của token.
 describe('bản chuẩn hoá giao diện institutional modern', () => {

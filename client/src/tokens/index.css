@@ -1,9 +1,9 @@
 /*
  * HUTECH design tokens — the single source of truth for the interface.
  *
- * Values follow DESIGN.md (bản chuẩn hoá 22/12/2026) and the review in
- * docs/DESIGN-REVIEW.md: a flat institutional canvas, readable type for both
- * students and staff, a 4pt spacing rhythm and restrained geometry.
+ * Values follow DESIGN.md (bản chuẩn hoá 22/12/2026): a flat institutional
+ * canvas, readable type for both students and staff, a 4pt spacing rhythm and
+ * restrained geometry.
  *
  * Rules:
  * - This is the only file allowed to hold raw colour values.
