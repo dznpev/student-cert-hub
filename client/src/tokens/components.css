@@ -17,6 +17,7 @@
 .portal-panel {
   overflow: hidden;
   background-color: var(--ws-panel);
+  border: 1px solid var(--ws-line);
   border-radius: var(--ws-r);
   box-shadow: var(--ws-shadow-panel);
 }
@@ -24,7 +25,7 @@
 .portal-panel__header {
   display: flex;
   align-items: center;
-  gap: var(--ws-s4);
+  gap: var(--ws-s3);
   padding: var(--ws-s5) var(--ws-s6);
   border-bottom: 1px solid var(--ws-line);
 }
@@ -54,8 +55,8 @@
   color: var(--ws-fg);
   font-family: var(--ws-font-head);
   font-size: var(--ws-t-base);
-  font-weight: 700;
-  line-height: 1.3;
+  font-weight: 600;
+  line-height: 1.4;
 }
 
 .portal-panel__actions {
@@ -70,19 +71,19 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 26px;
-  height: 26px;
+  width: 32px;
+  height: 32px;
   padding: 0;
   color: var(--ws-control);
   background-color: transparent;
   border: 0;
-  border-radius: var(--ws-r-tick);
+  border-radius: var(--ws-r-sm);
   transition: background-color var(--ws-dur-fast) ease, color var(--ws-dur-fast) ease;
 }
 
 .portal-panel__actions .btn-icon .portal-icon {
-  width: 17px;
-  height: 17px;
+  width: 18px;
+  height: 18px;
 }
 
 .portal-panel__actions .btn-icon:hover {
@@ -112,12 +113,12 @@
    body above is edge-to-edge, so a padded panel re-adds the inset from the
    spacing scale (§5.5) rather than Bootstrap's off-scale utilities. */
 .portal-panel--padded > .portal-panel__body {
-  padding: var(--ws-s7);
+  padding: var(--ws-s6);
 }
 
 @media (min-width: 768px) {
   .portal-panel--padded > .portal-panel__body {
-    padding: var(--ws-s9);
+    padding: var(--ws-s7);
   }
 }
 
@@ -134,7 +135,7 @@
   border: 1px solid var(--ws-line);
   border-radius: var(--ws-r-sm);
   margin-bottom: var(--ws-s7);
-  padding: var(--ws-s7);
+  padding: var(--ws-s6);
 }
 
 /* Bootstrap surfaces that are not portal panels yet -----------------------
@@ -146,8 +147,9 @@
 
 .page-title {
   font-family: var(--ws-font-head);
-  font-size: clamp(1.6rem, 4vw, 2.25rem);
+  font-size: clamp(1.5rem, 3vw, 1.875rem);
   font-weight: 700;
+  letter-spacing: -0.015em;
 }
 
 .content-card {
@@ -248,6 +250,13 @@
    (§11). It fills with the brand in both themes. On the dark panel #00529c is
    only 2.12:1, so the fill switches to the light text variant and the mark
    takes the dark ink (both tokens, in both blocks of tokens/index.css). */
+.form-check-input {
+  width: 20px;
+  height: 20px;
+  border-color: var(--ws-control);
+  cursor: pointer;
+}
+
 .form-check-input:checked {
   background-color: var(--ws-hutech);
   border-color: var(--ws-hutech);
@@ -306,8 +315,8 @@
   flex-wrap: wrap;
   align-items: flex-start;
   justify-content: space-between;
-  gap: var(--ws-s7);
-  margin-bottom: var(--ws-s5);
+  gap: var(--ws-s5);
+  margin-bottom: var(--ws-s6);
 }
 
 .portal-page-header__text {
@@ -318,14 +327,14 @@
   margin: 0;
   color: var(--ws-fg);
   font-family: var(--ws-font-head);
-  font-size: 22px;
-  font-weight: 800;
-  line-height: 1.25;
-  letter-spacing: -0.25px;
+  font-size: clamp(1.5rem, 3vw, 1.875rem);
+  font-weight: 700;
+  line-height: 1.33;
+  letter-spacing: -0.015em;
 }
 
 .portal-page-header__description {
-  margin: var(--ws-s3) 0 0;
+  margin: var(--ws-s2) 0 0;
   color: var(--ws-fg-2);
   font-size: var(--ws-t-card);
   line-height: 1.5;
@@ -336,7 +345,7 @@
   flex: none;
   align-items: center;
   justify-content: flex-end;
-  gap: var(--ws-s4);
+  gap: var(--ws-s3);
   margin-left: auto;
 }
 
@@ -350,6 +359,7 @@
   margin-bottom: var(--ws-s7);
   padding: var(--ws-s7) var(--ws-s8);
   background-color: var(--ws-panel);
+  border: 1px solid var(--ws-line);
   border-radius: var(--ws-r);
   box-shadow: var(--ws-shadow-panel);
 }
@@ -357,20 +367,20 @@
 .portal-hero__date {
   margin: 0;
   color: var(--ws-fg-2);
-  font-size: var(--ws-t-sub);
-  font-weight: 700;
-  letter-spacing: .05em;
+  font-size: var(--ws-t-caption);
+  font-weight: 600;
+  letter-spacing: .04em;
   text-transform: uppercase;
 }
 
 .portal-hero__title {
   margin: var(--ws-s1) 0 0;
-  color: var(--ws-hutech);
+  color: var(--ws-fg);
   font-family: var(--ws-font-head);
-  font-size: 22px;
-  font-weight: 800;
-  line-height: 1.25;
-  letter-spacing: -0.25px;
+  font-size: clamp(1.5rem, 2.4vw, 1.875rem);
+  font-weight: 700;
+  line-height: 1.33;
+  letter-spacing: -0.015em;
 }
 
 .portal-hero__description {
@@ -383,11 +393,11 @@
 .portal-hero__note {
   display: inline-block;
   margin: var(--ws-s3) 0 0;
-  padding: var(--ws-s1) var(--ws-s4);
+  padding: var(--ws-s1) var(--ws-s3);
   color: var(--ws-hutech);
   background-color: var(--ws-hutech-l);
   border: 1px solid var(--ws-hutech-border);
-  border-radius: var(--ws-r-pill);
+  border-radius: var(--ws-r-tick);
   font-size: var(--ws-t-chip);
   font-weight: 600;
   line-height: 1.4;
@@ -398,7 +408,7 @@
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--ws-s4);
-  padding: var(--ws-s5) var(--ws-s6);
+  padding: var(--ws-s4) var(--ws-s5);
   margin-bottom: var(--ws-s7);
 }
 
@@ -414,7 +424,7 @@
   align-items: flex-start;
   gap: var(--ws-s3);
   min-width: 0;
-  padding: var(--ws-s6) var(--ws-s7);
+  padding: var(--ws-s5) var(--ws-s6);
   /* Bootstrap's reboot gives <dl> a 1rem bottom margin and <dd> .5rem. Reset
      them per class, not globally: other pages' <dl>s keep their spacing. */
   margin: 0;
@@ -450,19 +460,19 @@
 .portal-metric__label {
   color: var(--ws-muted);
   font-size: var(--ws-t-chip);
-  font-weight: 600;
-  line-height: 1.35;
+  font-weight: 500;
+  line-height: 1.4;
 }
 
-/* 21px / 800 is the large-metric size fixed by §5.4 (not a scale step). */
+/* KPI number: 30/40 from the type scale, tabular so figures align. */
 .portal-metric__value {
   margin: 0;
   color: var(--ws-fg);
   font-family: var(--ws-font-head);
-  font-size: 21px;
-  font-weight: 800;
-  line-height: 1.2;
-  letter-spacing: -0.03em;
+  font-size: var(--ws-t-kpi);
+  font-weight: 700;
+  line-height: 1.33;
+  letter-spacing: -0.01em;
   font-variant-numeric: tabular-nums;
 }
 
@@ -470,7 +480,7 @@
   margin: 0;
   color: var(--ws-control-idle);
   font-size: var(--ws-t-rail);
-  line-height: 1.4;
+  line-height: 1.45;
 }
 
 /* §6.4 draws the number above the label while the DOM keeps label -> value ->
@@ -522,8 +532,8 @@
 
 .dashboard-chart-legend {
   display: grid;
-  gap: var(--ws-s6);
-  font-size: var(--ws-t-lead);
+  gap: var(--ws-s4);
+  font-size: var(--ws-t-card);
 }
 
 .dashboard-chart-legend-item {
@@ -560,18 +570,19 @@
 
 .portal-chip {
   display: inline-flex;
+  gap: var(--ws-s2);
   align-items: center;
   justify-content: center;
-  height: 30px;
-  padding: 3px 9px;
+  min-height: var(--ws-chip-h);
+  padding: var(--ws-s2) var(--ws-s3);
   color: var(--ws-muted);
   white-space: nowrap;
   background-color: var(--ws-chip-bg);
-  border-radius: var(--ws-r-pill);
+  border-radius: var(--ws-r-tick);
   font-size: var(--ws-t-badge);
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: .02em;
+  font-weight: 600;
+  line-height: 18px;
+  letter-spacing: .01em;
 }
 
 .portal-chip--success {
@@ -627,23 +638,24 @@
   width: 100%;
   color: var(--ws-fg-2);
   border-collapse: collapse;
-  font-size: var(--ws-t-chip);
+  font-size: var(--ws-t-table);
+  line-height: 1.5;
 }
 
 .portal-table thead th {
-  padding: var(--ws-s4) var(--ws-s6);
+  padding: var(--ws-s3) var(--ws-s6);
   color: var(--ws-control-idle);
   text-align: left;
   white-space: nowrap;
   border-bottom: 1px solid var(--ws-line);
-  font-size: var(--ws-t-badge);
-  font-weight: 700;
-  letter-spacing: .06em;
-  text-transform: uppercase;
+  font-size: var(--ws-t-chip);
+  font-weight: 600;
+  letter-spacing: .01em;
 }
 
 .portal-table td,
 .portal-table tbody th {
+  height: var(--ws-row-h);
   padding: var(--ws-s4) var(--ws-s6);
   color: var(--ws-fg-2);
   vertical-align: middle;
@@ -663,7 +675,7 @@
 }
 
 .portal-table tbody tr:hover {
-  background-color: var(--ws-chip-bg);
+  background-color: var(--ws-row-hover);
 }
 
 /* Emphasised column: certificate code, full name (§6.5) */
@@ -693,7 +705,7 @@
 }
 
 .portal-table--sticky-actions tbody tr:hover :is(th, td):last-child {
-  background-color: var(--ws-chip-bg);
+  background-color: var(--ws-row-hover);
 }
 
 /* Per-page column widths (moved out of the legacy index.css). `PortalTable`
@@ -768,25 +780,28 @@
 /* Buttons (§6.7, §7.1) ---------------------------------------------------- */
 
 .btn {
-  --bs-btn-font-size: var(--ws-t-base);
+  --bs-btn-font-size: var(--ws-t-card);
   --bs-btn-padding-y: 0;
+  --bs-btn-padding-x: var(--ws-s5);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 32px;
+  gap: var(--ws-s2);
+  min-height: var(--ws-btn-h);
   border-radius: var(--ws-r-sm);
+  font-weight: 600;
   transition: color var(--ws-dur-fast) ease, background-color var(--ws-dur-fast) ease,
     border-color var(--ws-dur-fast) ease;
 }
 
-/* Compact variants keep their own scale: §5.7 fixes only the standard button at
-   32px (and the panel-header icon button at 26x26). `.btn-sm` stays near 26px
-   with the §5.4 sub-text size and Bootstrap's compact horizontal padding;
-   `.btn-link` is content-sized again, with its vertical padding restored. */
+/* Compact variants keep their own scale: `.btn-sm` stays near 28px with the
+   sub-text size and a 12px inset; `.btn-link` is content-sized again, with its
+   vertical padding restored. */
 .btn.btn-sm {
   --bs-btn-font-size: var(--ws-t-sub);
+  --bs-btn-padding-x: var(--ws-s4);
   --bs-btn-padding-y: var(--ws-s1);
-  min-height: 26px;
+  min-height: 28px;
 }
 
 .btn.btn-link {
@@ -836,6 +851,88 @@
   --bs-btn-focus-box-shadow: none;
 }
 
+/* Danger, success and neutral actions. Bootstrap paints these from its own
+   palette (#dc3545, #198754, #6c757d) — three hues outside the token set. Each
+   one follows a HUTECH status token so a destructive action never introduces a
+   third red, and the outline variants read their text from the -text slot in
+   dark mode. */
+.btn-danger {
+  --bs-btn-color: var(--ws-on-brand);
+  --bs-btn-bg: var(--ws-accent);
+  --bs-btn-border-color: var(--ws-accent);
+  --bs-btn-hover-color: var(--ws-on-brand);
+  --bs-btn-hover-bg: var(--ws-accent-d);
+  --bs-btn-hover-border-color: var(--ws-accent-d);
+  --bs-btn-active-color: var(--ws-on-brand);
+  --bs-btn-active-bg: var(--ws-accent-d);
+  --bs-btn-active-border-color: var(--ws-accent-d);
+  --bs-btn-disabled-color: var(--ws-on-brand);
+  --bs-btn-disabled-bg: var(--ws-accent);
+  --bs-btn-disabled-border-color: var(--ws-accent);
+  --bs-btn-focus-box-shadow: none;
+}
+
+.btn-outline-danger {
+  --bs-btn-color: var(--ws-accent);
+  --bs-btn-bg: transparent;
+  --bs-btn-border-color: var(--ws-accent);
+  --bs-btn-hover-color: var(--ws-on-brand);
+  --bs-btn-hover-bg: var(--ws-accent);
+  --bs-btn-hover-border-color: var(--ws-accent);
+  --bs-btn-active-color: var(--ws-on-brand);
+  --bs-btn-active-bg: var(--ws-accent-d);
+  --bs-btn-active-border-color: var(--ws-accent-d);
+  --bs-btn-disabled-color: var(--ws-accent);
+  --bs-btn-disabled-border-color: var(--ws-accent);
+  --bs-btn-focus-box-shadow: none;
+}
+
+.btn-success {
+  --bs-btn-color: var(--ws-on-brand);
+  --bs-btn-bg: var(--ws-success);
+  --bs-btn-border-color: var(--ws-success);
+  --bs-btn-hover-color: var(--ws-on-brand);
+  --bs-btn-hover-bg: var(--ws-success-d);
+  --bs-btn-hover-border-color: var(--ws-success-d);
+  --bs-btn-active-color: var(--ws-on-brand);
+  --bs-btn-active-bg: var(--ws-success-d);
+  --bs-btn-active-border-color: var(--ws-success-d);
+  --bs-btn-disabled-color: var(--ws-on-brand);
+  --bs-btn-disabled-bg: var(--ws-success);
+  --bs-btn-disabled-border-color: var(--ws-success);
+  --bs-btn-focus-box-shadow: none;
+}
+
+.btn-outline-success {
+  --bs-btn-color: var(--ws-success);
+  --bs-btn-bg: transparent;
+  --bs-btn-border-color: var(--ws-success);
+  --bs-btn-hover-color: var(--ws-on-brand);
+  --bs-btn-hover-bg: var(--ws-success);
+  --bs-btn-hover-border-color: var(--ws-success);
+  --bs-btn-active-color: var(--ws-on-brand);
+  --bs-btn-active-bg: var(--ws-success-d);
+  --bs-btn-active-border-color: var(--ws-success-d);
+  --bs-btn-disabled-color: var(--ws-success);
+  --bs-btn-disabled-border-color: var(--ws-success);
+  --bs-btn-focus-box-shadow: none;
+}
+
+.btn-outline-secondary {
+  --bs-btn-color: var(--ws-fg-2);
+  --bs-btn-bg: transparent;
+  --bs-btn-border-color: var(--ws-control);
+  --bs-btn-hover-color: var(--ws-fg);
+  --bs-btn-hover-bg: var(--ws-chip-bg);
+  --bs-btn-hover-border-color: var(--ws-fg-2);
+  --bs-btn-active-color: var(--ws-fg);
+  --bs-btn-active-bg: var(--ws-chip-bg);
+  --bs-btn-active-border-color: var(--ws-fg-2);
+  --bs-btn-disabled-color: var(--ws-control);
+  --bs-btn-disabled-border-color: var(--ws-control);
+  --bs-btn-focus-box-shadow: none;
+}
+
 /* Filter field (§6.7, states in §7.2) ------------------------------------- */
 
 /* One rule set for both field shapes, so the revocation textarea can never
@@ -850,13 +947,13 @@
   border: 1px solid var(--ws-line);
   border-radius: var(--ws-r-sm);
   font-family: var(--ws-font-body);
-  font-size: var(--ws-t-chip);
+  font-size: var(--ws-t-card);
   transition: border-color var(--ws-dur-fast) ease, background-color var(--ws-dur-fast) ease;
 }
 
-/* The 32px field height of §5.7 belongs to the single-line shape only. */
+/* The single-line shape takes its height from the control token. */
 .fld {
-  height: 32px;
+  height: var(--ws-field-h);
   padding: 0 var(--ws-s4);
   line-height: 1.4;
 }
@@ -894,6 +991,64 @@
 
 :is(.fld, .fld-multiline):is(.is-invalid, [aria-invalid="true"]) {
   border-color: var(--ws-accent);
+}
+
+/* Bootstrap's own fields (`.form-control` / `.form-select`) appear on the
+   public verification and activation screens, which do not use `.fld`. Their
+   default border is a 1.3:1 hairline on white and the fill is the page canvas,
+   so an input reads as a borderless grey box; they take the same control tokens
+   as `.fld` instead. */
+.form-control,
+.form-select {
+  min-height: var(--ws-field-h);
+  padding: var(--ws-s3) var(--ws-s4);
+  color: var(--ws-fg);
+  background-color: var(--ws-panel);
+  border: 1px solid var(--ws-control);
+  border-radius: var(--ws-r-sm);
+  font-family: var(--ws-font-body);
+  font-size: var(--ws-t-card);
+}
+
+.form-select {
+  --bs-form-select-bg-img: var(--ws-select-arrow);
+}
+
+textarea.form-control {
+  min-height: 6rem;
+}
+
+.form-control::placeholder {
+  color: var(--ws-muted);
+  opacity: 1;
+}
+
+.form-control:disabled,
+.form-select:disabled {
+  color: var(--ws-disabled-fg);
+  background-color: var(--ws-disabled-bg);
+  border-color: var(--ws-line);
+  cursor: not-allowed;
+}
+
+[data-bs-theme="dark"] :is(.form-control, .form-select) {
+  color: var(--ws-fg);
+  background-color: var(--ws-panel);
+  border-color: var(--ws-control);
+}
+
+/* Inline code is documentation chrome, not an error: Bootstrap paints it in its
+   own pink. */
+code {
+  padding: 1px var(--ws-s2);
+  color: var(--ws-hutech);
+  background-color: var(--ws-chip-bg);
+  border-radius: var(--ws-r-xs);
+  font-size: .9375em;
+}
+
+[data-bs-theme="dark"] code {
+  color: var(--ws-hutech-text);
 }
 
 /* A <select> keeps the browser's own dropdown arrow, which paints inside the
@@ -957,8 +1112,8 @@ select.fld {
 .portal-empty-state {
   display: grid;
   justify-items: center;
-  gap: var(--ws-s4);
-  padding: var(--ws-s9) var(--ws-s7);
+  gap: var(--ws-s3);
+  padding: var(--ws-s8) var(--ws-s7);
   text-align: center;
 }
 
@@ -968,8 +1123,8 @@ select.fld {
 }
 
 .portal-empty-state__icon .portal-icon {
-  width: 26px;
-  height: 26px;
+  width: 32px;
+  height: 32px;
 }
 
 .portal-empty-state__description {
@@ -1014,8 +1169,7 @@ select.fld {
   color: var(--ws-hutech-text);
 }
 
-/* Hero and tile surfaces: blue TEXT on dark uses --ws-hutech-text (§5.1). */
-[data-bs-theme="dark"] .portal-hero__title,
+/* The hero's note chip keeps brand text on dark; the title follows body ink. */
 [data-bs-theme="dark"] .portal-hero__note {
   color: var(--ws-hutech-text);
 }
@@ -1108,6 +1262,47 @@ select.fld {
   --bs-btn-bg: var(--ws-hutech);
 }
 
+/* The status outline buttons follow the brightened -text slot on navy, exactly
+   like links and outline-primary. */
+[data-bs-theme="dark"] .btn-outline-danger {
+  --bs-btn-color: var(--ws-accent-text);
+  --bs-btn-border-color: var(--ws-accent-text);
+  --bs-btn-hover-color: var(--ws-on-scrim);
+  --bs-btn-hover-bg: var(--ws-accent);
+  --bs-btn-hover-border-color: var(--ws-accent);
+  --bs-btn-active-color: var(--ws-on-scrim);
+  --bs-btn-active-bg: var(--ws-accent-d);
+  --bs-btn-active-border-color: var(--ws-accent-d);
+  --bs-btn-disabled-color: var(--ws-accent-text);
+  --bs-btn-disabled-border-color: var(--ws-accent-text);
+}
+
+[data-bs-theme="dark"] .btn-outline-success {
+  --bs-btn-color: var(--ws-success-text);
+  --bs-btn-border-color: var(--ws-success-text);
+  --bs-btn-hover-color: var(--ws-on-scrim);
+  --bs-btn-hover-bg: var(--ws-success);
+  --bs-btn-hover-border-color: var(--ws-success);
+  --bs-btn-active-color: var(--ws-on-scrim);
+  --bs-btn-active-bg: var(--ws-success-d);
+  --bs-btn-active-border-color: var(--ws-success-d);
+  --bs-btn-disabled-color: var(--ws-success-text);
+  --bs-btn-disabled-border-color: var(--ws-success-text);
+}
+
+[data-bs-theme="dark"] .btn-outline-secondary {
+  --bs-btn-color: var(--ws-fg-2);
+  --bs-btn-border-color: var(--ws-control);
+  --bs-btn-hover-color: var(--ws-fg);
+  --bs-btn-hover-bg: var(--ws-chip-bg);
+  --bs-btn-hover-border-color: var(--ws-fg-2);
+  --bs-btn-active-color: var(--ws-fg);
+  --bs-btn-active-bg: var(--ws-chip-bg);
+  --bs-btn-active-border-color: var(--ws-fg-2);
+  --bs-btn-disabled-color: var(--ws-muted);
+  --bs-btn-disabled-border-color: var(--ws-control);
+}
+
 /* Motion (§5.6, AC-06) ----------------------------------------------------
  * No transition may run at all when the user asks for reduced motion, so the
  * rule covers every element instead of enumerating today's animated ones.
@@ -1157,6 +1352,7 @@ select.fld {
   grid-template-rows: auto 1fr auto;
   min-height: 100vh;
   background: var(--ws-page-bg);
+  transition: grid-template-columns var(--ws-dur-normal) ease;
 }
 
 /* R136: a shell without navigation (the preview picker) has no sidebar column,
@@ -1192,18 +1388,23 @@ select.fld {
   transition: transform var(--ws-dur-normal) ease;
 }
 
+/* Brand block: the logo alone, framed, on a header exactly as tall as the
+   topbar. The two headers then share one hairline across the shell. */
 .portal-sidebar__brand {
   display: flex;
   flex: none;
   align-items: center;
-  gap: var(--ws-s4);
-  padding: var(--ws-s6);
+  justify-content: center;
+  min-height: var(--ws-topbar-h);
+  padding: var(--ws-s2) var(--ws-s4);
   border-bottom: 1px solid var(--ws-line);
 }
 
 .portal-sidebar__logo-button {
   display: inline-flex;
   flex: none;
+  justify-content: center;
+  width: 100%;
   padding: 0;
   background: none;
   border: 0;
@@ -1221,33 +1422,31 @@ select.fld {
   border-radius: var(--ws-r-card);
 }
 
+/* Sidebar lock-up (A2): the wordmark fills the rail inside a hairline frame, so
+   it reads on the white panel without a coloured slab, and always fits the
+   column instead of sitting at a fixed 70px. */
+.portal-logo-chip--framed {
+  justify-content: center;
+  width: 100%;
+  padding: var(--ws-s2) var(--ws-s3);
+  border: 1px solid var(--ws-line);
+}
+
 .portal-logo-chip__img {
   display: block;
   width: 70px;
   height: auto;
 }
 
-.portal-sidebar__names {
-  display: flex;
-  flex-direction: column;
-  gap: var(--ws-s1);
-  min-width: 0;
+/* The compact shield (the favicon) is only revealed on the collapsed rail. */
+.portal-logo-chip__img--mark {
+  display: none;
 }
 
-.portal-sidebar__product {
-  color: var(--ws-fg);
-  font-family: var(--ws-font-head);
-  font-size: var(--ws-t-card);
-  font-weight: 700;
-  line-height: 1.25;
-}
-
-.portal-sidebar__brandline {
-  color: var(--ws-control-idle);
-  font-size: var(--ws-t-badge);
-  font-weight: 700;
-  letter-spacing: .08em;
-  text-transform: uppercase;
+.portal-logo-chip--framed .portal-logo-chip__img {
+  /* B (22/12): 180px leaves a 17px inset each side, so the wordmark fills the
+     plate instead of floating in it, while the plate keeps the nav's gutters. */
+  width: min(100%, 180px);
 }
 
 /* The mobile overlay trigger is fixed: an off-canvas panel must never hide
@@ -1266,19 +1465,19 @@ select.fld {
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: var(--ws-s2);
+  gap: var(--ws-s1);
   min-height: 0;
-  padding: var(--ws-s5) var(--ws-s4) var(--ws-s7);
+  padding: var(--ws-s4) var(--ws-s3) var(--ws-s7);
   overflow-y: auto;
 }
 
 .portal-nav__group-label {
   margin: 0;
-  padding: var(--ws-s6) var(--ws-s4) var(--ws-s2);
+  padding: var(--ws-s5) var(--ws-s3) var(--ws-s2);
   color: var(--ws-control-idle);
-  font-size: var(--ws-t-badge);
-  font-weight: 700;
-  letter-spacing: .07em;
+  font-size: var(--ws-t-caption);
+  font-weight: 600;
+  letter-spacing: .06em;
   text-transform: uppercase;
 }
 
@@ -1295,16 +1494,17 @@ select.fld {
   position: relative;
   display: flex;
   align-items: center;
-  gap: var(--ws-s4);
+  gap: var(--ws-s3);
   width: 100%;
-  padding: var(--ws-s4);
+  min-height: 44px;
+  padding: var(--ws-s3) var(--ws-s4);
   color: var(--ws-fg-2);
   background-color: transparent;
   border: 0;
   border-radius: var(--ws-r-sm);
   font-family: var(--ws-font-body);
   font-size: var(--ws-t-card);
-  font-weight: 600;
+  font-weight: 500;
   text-align: left;
   cursor: pointer;
   transition: background-color var(--ws-dur-fast) ease, color var(--ws-dur-fast) ease;
@@ -1325,15 +1525,15 @@ select.fld {
   flex: none;
   align-items: center;
   justify-content: center;
-  width: 17px;
-  height: 17px;
+  width: 18px;
+  height: 18px;
   color: inherit;
-  opacity: .75;
+  opacity: .8;
 }
 
 .portal-nav__icon .portal-icon {
-  width: 17px;
-  height: 17px;
+  width: 18px;
+  height: 18px;
 }
 
 .portal-nav__label {
@@ -1349,9 +1549,9 @@ select.fld {
   color: var(--ws-on-brand);
   background-color: var(--ws-hutech);
   border-radius: var(--ws-r-pill);
-  font-size: var(--ws-t-badge);
-  font-weight: 700;
-  line-height: 1.2;
+  font-size: var(--ws-t-caption);
+  font-weight: 600;
+  line-height: 1.4;
 }
 
 .portal-nav__item--active {
@@ -1384,8 +1584,8 @@ select.fld {
   grid-row: 1;
   grid-column: 2;
   align-items: center;
-  gap: var(--ws-s4) var(--ws-s7);
-  min-height: 58px;
+  gap: var(--ws-s3) var(--ws-s6);
+  min-height: var(--ws-topbar-h);
   padding: 0 var(--ws-s8);
   background-color: var(--ws-panel);
   border-bottom: 1px solid var(--ws-line);
@@ -1402,8 +1602,8 @@ select.fld {
   color: var(--ws-fg);
   font-family: var(--ws-font-head);
   font-size: var(--ws-t-lead);
-  font-weight: 700;
-  line-height: 1.25;
+  font-weight: 600;
+  line-height: 1.33;
 }
 
 .portal-topbar__context {
@@ -1415,10 +1615,10 @@ select.fld {
   display: flex;
   flex: 1 1 auto;
   align-items: center;
-  gap: var(--ws-s3);
+  gap: var(--ws-s2);
   min-width: 0;
   max-width: 340px;
-  height: 34px;
+  height: 36px;
   padding: 0 var(--ws-s4);
   color: var(--ws-control);
   background-color: var(--ws-chip-bg);
@@ -1439,7 +1639,7 @@ select.fld {
   background: none;
   border: 0;
   font-family: var(--ws-font-body);
-  font-size: var(--ws-t-chip);
+  font-size: var(--ws-t-table);
 }
 
 .portal-search__input::placeholder {
@@ -1470,7 +1670,7 @@ select.fld {
   grid-row: 2;
   grid-column: 2;
   min-width: 0;
-  padding: var(--ws-s8) var(--ws-s9);
+  padding: var(--ws-s7) var(--ws-s8);
 }
 
 /* Account pages rendered inside <main> (R33) ------------------------------ */
@@ -1511,12 +1711,11 @@ select.fld {
   grid-column: 2;
   align-items: center;
   justify-content: space-between;
-  gap: var(--ws-s2) var(--ws-s7);
-  padding: var(--ws-s6) var(--ws-s9);
+  gap: var(--ws-s2) var(--ws-s6);
+  padding: var(--ws-s5) var(--ws-s8);
   color: var(--ws-fg-2);
   /* The footer is chrome, not content: it sits on the page canvas rather than
-     on the panel surface. Painting it --ws-panel made it a second white band
-     indistinguishable from a content panel. */
+     on the panel surface. */
   background-color: transparent;
   border-top: 1px solid var(--ws-line);
   font-size: var(--ws-t-sub);
@@ -1541,16 +1740,16 @@ select.fld {
 .portal-account-menu__trigger {
   display: inline-flex;
   align-items: center;
-  gap: var(--ws-s3);
+  gap: var(--ws-s2);
   min-height: 40px;
-  padding: var(--ws-s1) var(--ws-s4) var(--ws-s1) var(--ws-s1);
+  padding: var(--ws-s1) var(--ws-s3) var(--ws-s1) var(--ws-s1);
   color: var(--ws-fg);
   background-color: transparent;
   border: 1px solid var(--ws-line);
-  border-radius: var(--ws-r-pill);
+  border-radius: var(--ws-r-sm);
   font-family: var(--ws-font-body);
-  font-size: var(--ws-t-chip);
-  font-weight: 600;
+  font-size: var(--ws-t-sub);
+  font-weight: 500;
   cursor: pointer;
   transition: background-color var(--ws-dur-fast) ease, border-color var(--ws-dur-fast) ease;
 }
@@ -1570,11 +1769,12 @@ select.fld {
   flex: none;
   align-items: center;
   justify-content: center;
-  width: 34px;
-  height: 34px;
+  width: 32px;
+  height: 32px;
   color: var(--ws-on-brand);
   background-color: var(--ws-hutech);
   border-radius: var(--ws-r-sm);
+  font-size: var(--ws-t-sub);
 }
 
 .portal-account-menu__name {
@@ -1605,7 +1805,7 @@ select.fld {
   background-color: var(--ws-panel);
   border: 1px solid var(--ws-line);
   border-radius: var(--ws-r-card);
-  box-shadow: var(--ws-shadow-panel);
+  box-shadow: var(--ws-shadow-menu);
 }
 
 .portal-account-menu[aria-hidden="true"] {
@@ -1617,13 +1817,13 @@ select.fld {
   align-items: center;
   gap: var(--ws-s3);
   width: 100%;
-  padding: var(--ws-s3) var(--ws-s4);
+  padding: var(--ws-s3) var(--ws-s3);
   color: var(--ws-fg-2);
   background-color: transparent;
   border: 0;
-  border-radius: var(--ws-r-sm);
+  border-radius: var(--ws-r-tick);
   font-family: var(--ws-font-body);
-  font-size: var(--ws-t-chip);
+  font-size: var(--ws-t-sub);
   text-align: left;
   cursor: pointer;
   transition: background-color var(--ws-dur-fast) ease, color var(--ws-dur-fast) ease;
@@ -1695,6 +1895,139 @@ select.fld {
   color: var(--ws-hutech-text);
 }
 
+/* Sidebar collapse (desktop only) -----------------------------------------
+ * The rail shrinks to 72px and every label folds into an icon; the group
+ * headings become hairline dividers. The class is inert below 992px, where the
+ * sidebar is a drawer and always shows its labels.
+ */
+
+@media (min-width: 992px) {
+  .portal-shell:has(.portal-sidebar--collapsed) {
+    --portal-sidebar-w: 72px;
+  }
+
+  .portal-sidebar--collapsed .portal-sidebar__brand {
+    padding-inline: var(--ws-s3);
+  }
+
+  .portal-sidebar--collapsed .portal-logo-chip--framed {
+    width: 48px;
+    height: 48px;
+    padding: var(--ws-s2);
+  }
+
+  /* The wordmark is illegible at 48px, so the rail swaps to the shield mark
+     (the favicon artwork) — the logo still reads without its wordmark. */
+  .portal-sidebar--collapsed .portal-logo-chip__img--full {
+    display: none;
+  }
+
+  .portal-sidebar--collapsed .portal-logo-chip__img--mark {
+    display: block;
+    width: 100%;
+    max-width: 40px;
+    height: auto;
+  }
+
+  .portal-sidebar--collapsed .portal-nav {
+    padding-inline: var(--ws-s2);
+  }
+
+  .portal-sidebar--collapsed .portal-nav__item {
+    justify-content: center;
+    padding-inline: 0;
+  }
+
+  /* Visually hidden, still the button's accessible name. */
+  .portal-sidebar--collapsed .portal-nav__label,
+  .portal-sidebar--collapsed .portal-sidebar__collapse-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .portal-sidebar--collapsed .portal-nav__group-label {
+    display: none;
+  }
+
+  .portal-sidebar--collapsed .portal-nav__group + .portal-nav__group {
+    margin-top: var(--ws-s3);
+    padding-top: var(--ws-s3);
+    border-top: 1px solid var(--ws-line);
+  }
+
+  .portal-sidebar--collapsed .portal-nav__badge {
+    position: absolute;
+    top: var(--ws-s2);
+    right: var(--ws-s2);
+    min-width: 8px;
+    height: 8px;
+    padding: 0;
+    font-size: 0;
+    line-height: 0;
+  }
+}
+
+/* Foot: the collapse control lives at the bottom, so the logo keeps the top of
+   the rail to itself. */
+.portal-sidebar__foot {
+  flex: none;
+  padding: var(--ws-s3);
+  border-top: 1px solid var(--ws-line);
+}
+
+.portal-sidebar__collapse {
+  display: flex;
+  align-items: center;
+  gap: var(--ws-s3);
+  width: 100%;
+  min-height: 40px;
+  padding: 0 var(--ws-s3);
+  color: var(--ws-fg-2);
+  background-color: transparent;
+  border: 0;
+  border-radius: var(--ws-r-sm);
+  font-family: var(--ws-font-body);
+  font-size: var(--ws-t-sub);
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--ws-dur-fast) ease, color var(--ws-dur-fast) ease;
+}
+
+.portal-sidebar__collapse:hover {
+  color: var(--ws-fg);
+  background-color: var(--ws-chip-bg);
+}
+
+.portal-sidebar__collapse:focus-visible {
+  outline: 2px solid var(--ws-hutech);
+  outline-offset: -2px;
+}
+
+.portal-sidebar__collapse svg {
+  flex: none;
+  transition: transform var(--ws-dur-normal) ease;
+}
+
+.portal-sidebar--collapsed .portal-sidebar__collapse {
+  justify-content: center;
+  padding: 0;
+}
+
+.portal-sidebar--collapsed .portal-sidebar__collapse svg {
+  transform: rotate(180deg);
+}
+
+@media (min-width: 992px) {
+  [data-bs-theme="dark"] .portal-sidebar__collapse:focus-visible {
+    outline-color: var(--ws-hutech-text);
+  }
+}
+
 /* Responsive (§6.2, §12.2) ----------------------------------------------- */
 
 @media (min-width: 992px) {
@@ -1739,30 +2072,59 @@ select.fld {
     pointer-events: auto;
   }
 
+  /* The drawer header starts below the trigger: the hamburger sits on its own
+     row above the logo instead of sharing the row with it. */
   .portal-sidebar__brand {
-    padding-inline-start: calc(var(--ws-s10) + var(--ws-s7));
+    justify-content: flex-start;
+    min-height: 0;
+    padding: calc(var(--ws-s10) + var(--ws-s2)) var(--ws-s4) var(--ws-s4);
+  }
+
+  /* Collapsing is a desktop affordance; the drawer always shows its foot. */
+  .portal-sidebar__foot {
+    display: none;
   }
 
   .portal-sidebar__toggle {
     position: fixed;
-    top: var(--ws-s6);
-    left: var(--ws-s2);
+    top: calc((var(--ws-topbar-h) - 40px) / 2);
+    left: var(--ws-s4);
     z-index: 60;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 32px;
-    padding: 0 var(--ws-s3);
-    color: var(--ws-fg);
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    color: var(--ws-fg-2);
     background-color: var(--ws-panel);
     border: 1px solid var(--ws-line);
     border-radius: var(--ws-r-sm);
-    font-family: var(--ws-font-body);
-    font-size: var(--ws-t-chip);
-    font-weight: 600;
+    box-shadow: var(--ws-shadow-panel);
     visibility: visible;
     cursor: pointer;
     pointer-events: auto;
+    transition: color var(--ws-dur-fast) ease, background-color var(--ws-dur-fast) ease,
+      border-color var(--ws-dur-fast) ease;
+  }
+
+  .portal-sidebar__toggle:hover {
+    color: var(--ws-hutech);
+    background-color: var(--ws-hutech-l);
+    border-color: var(--ws-hutech-border);
+  }
+
+  .portal-sidebar__toggle-icon {
+    display: inline-flex;
+  }
+
+  .portal-sidebar__toggle-icon--close,
+  .portal-sidebar--open .portal-sidebar__toggle-icon--open {
+    display: none;
+  }
+
+  .portal-sidebar--open .portal-sidebar__toggle-icon--close {
+    display: inline-flex;
   }
 
   .portal-topbar,
@@ -1772,7 +2134,29 @@ select.fld {
   }
 
   .portal-topbar {
-    padding-inline-start: calc(var(--ws-s10) + var(--ws-s7));
+    padding-inline-start: calc(var(--ws-s10) + var(--ws-s3));
+  }
+
+  /* One row on every tablet/phone: the fixed Menu trigger and the account block
+     flank a title that shrinks and ellipsises instead of pushing the topbar onto
+     a second row. */
+  .portal-topbar {
+    flex-wrap: nowrap;
+  }
+
+  .portal-topbar__heading {
+    flex: 0 1 auto;
+    overflow: hidden;
+  }
+
+  .portal-topbar__title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .portal-topbar__actions {
+    flex: none;
   }
 
   /* Four tiles per row is too tight under the narrow shell (§13.4). */
@@ -1784,7 +2168,7 @@ select.fld {
 @media (max-width: 575.98px) {
   .portal-topbar {
     padding-right: var(--ws-s5);
-    padding-left: calc(var(--ws-s10) + var(--ws-s7));
+    padding-left: calc(var(--ws-s10) + var(--ws-s3));
   }
 
   .portal-topbar__context {
@@ -1801,17 +2185,28 @@ select.fld {
     display: none;
   }
 
+  /* The role caption is redundant beside the account avatar and costs the title
+     its room on a 390px screen. */
+  .portal-topbar__role {
+    display: none;
+  }
+
   .portal-main {
-    padding: var(--ws-s7) var(--ws-s5);
+    padding: var(--ws-s5) var(--ws-s5);
+  }
+
+  /* A card inside a 16px page gutter reads as a card, not as a full-bleed band. */
+  .portal-hero {
+    padding: var(--ws-s5) var(--ws-s5);
   }
 
   .portal-metric-grid {
     grid-template-columns: minmax(0, 1fr);
-    padding: var(--ws-s5) var(--ws-s4);
+    padding: var(--ws-s3) var(--ws-s3);
   }
 
   .portal-footer {
-    padding: var(--ws-s6) var(--ws-s5);
+    padding: var(--ws-s5) var(--ws-s4);
   }
 }
 
@@ -1830,8 +2225,8 @@ select.fld {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 34px;
-  height: 34px;
+  width: 36px;
+  height: 36px;
   padding: 0;
   color: var(--ws-hutech);
   background-color: transparent;
@@ -1855,23 +2250,23 @@ select.fld {
    instead of Bootstrap's un-bridged danger red. */
 .portal-bell__badge {
   position: absolute;
-  top: calc(-1 * var(--ws-s3));
-  right: calc(-1 * var(--ws-s3));
+  top: calc(-1 * var(--ws-s2));
+  right: calc(-1 * var(--ws-s2));
   min-width: 18px;
   height: 18px;
   padding: 0 var(--ws-s2);
   color: var(--ws-on-brand);
   background-color: var(--ws-accent);
   border-radius: var(--ws-r-pill);
-  font-size: var(--ws-t-badge);
-  font-weight: 700;
+  font-size: var(--ws-t-caption);
+  font-weight: 600;
   line-height: 18px;
   text-align: center;
 }
 
 .portal-notifications {
   position: absolute;
-  top: calc(100% + var(--ws-s4));
+  top: calc(100% + var(--ws-s3));
   right: 0;
   z-index: 30;
   width: min(28rem, calc(100vw - var(--ws-s8) * 2));
@@ -1879,8 +2274,8 @@ select.fld {
   overflow-y: auto;
   background-color: var(--ws-panel);
   border: 1px solid var(--ws-line);
-  border-radius: var(--ws-r);
-  box-shadow: var(--ws-shadow-panel);
+  border-radius: var(--ws-r-card);
+  box-shadow: var(--ws-shadow-menu);
 }
 
 .portal-notifications[aria-hidden="true"] {
@@ -1905,17 +2300,18 @@ select.fld {
   display: grid;
   place-items: center;
   min-height: 100dvh;
-  padding: var(--ws-s8);
-  /* The token already carries both the light and the dark page gradient. */
+  padding: var(--ws-s7);
+  /* The token carries the flat light/dark canvas for both themes. */
   background: var(--ws-page-bg);
 }
 
 .portal-auth-card {
   width: 100%;
-  /* 27rem and the 24px/32px inset are fixed by §6.10, not scale steps. */
+  /* 27rem and the 24px/32px inset come from the layout spec. */
   max-width: 27rem;
-  padding: 24px 32px;
+  padding: var(--ws-s6) var(--ws-s8);
   background-color: var(--ws-panel);
+  border: 1px solid var(--ws-line);
   border-radius: var(--ws-r);
   box-shadow: var(--ws-shadow-panel);
 }
@@ -1943,15 +2339,15 @@ select.fld {
   letter-spacing: .04em;
 }
 
-/* 25px / 800 is the standalone title size fixed by §6.10 (not a scale step). */
+/* Standalone title: h2 from the type scale. */
 .portal-auth-title {
-  margin: 0 0 var(--ws-s3);
+  margin: 0 0 var(--ws-s2);
   color: var(--ws-fg);
   font-family: var(--ws-font-head);
-  font-size: 25px;
-  font-weight: 800;
-  line-height: 1.25;
-  letter-spacing: -0.25px;
+  font-size: var(--ws-t-h2);
+  font-weight: 700;
+  line-height: 1.33;
+  letter-spacing: -0.01em;
 }
 
 .portal-auth-description {
@@ -1963,14 +2359,14 @@ select.fld {
 
 .portal-theme-toggle {
   position: fixed;
-  top: var(--ws-s7);
-  right: var(--ws-s7);
+  top: var(--ws-s6);
+  right: var(--ws-s6);
   z-index: 30;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 34px;
-  height: 34px;
+  width: 36px;
+  height: 36px;
   padding: 0;
   background-color: var(--ws-panel);
   border: 1px solid var(--ws-line);

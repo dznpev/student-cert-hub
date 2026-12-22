@@ -39,6 +39,7 @@ const SERIES_TOKENS = {
   brand: ['--ws-hutech', '--ws-hutech-text'],
   success: ['--ws-success', '--ws-success-text'],
   info: ['--ws-hutech', '--ws-hutech-text'],
+  warn: ['--ws-warn', '--ws-warn-text'],
   danger: ['--ws-accent', '--ws-accent-text'],
   mute: ['--ws-muted', '--ws-muted'],
 }

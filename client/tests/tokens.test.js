@@ -197,3 +197,85 @@ describe('tokens/index.css', () => {
     expect(stripped).not.toContain('0, 95, 156')
   })
 })
+
+// Bản chuẩn hoá 22/12/2026 (docs/DESIGN-REVIEW.md): nền phẳng, chữ đọc được cho
+// mọi lứa tuổi, nhịp 4pt và radius tiết chế. Các kiểm tra dưới đây khoá ĐÚNG
+// giá trị đã chốt, không chỉ sự tồn tại của token.
+describe('bản chuẩn hoá giao diện institutional modern', () => {
+  const root = () => tokenValues(stripped, ':root')
+  const dark = () => new Map([...root(), ...tokenValues(stripped, '[data-bs-theme="dark"]')])
+  const px = (value) => Number.parseFloat(value)
+
+  it('nền trang phẳng, panel đặc — không gradient, không kính mờ', () => {
+    expect(stripped).not.toMatch(/gradient\(/i)
+    expect(root().get('--ws-blur')).toBe('none')
+    expect(root().get('--ws-panel')).toBe('#ffffff')
+    expect(root().get('--ws-panel-solid')).toBe('#ffffff')
+    expect(root().get('--ws-sidebar')).toBe('#ffffff')
+    expect(root().get('--ws-page-bg')).toBe('#f5f7fa')
+    expect(dark().get('--ws-page-bg')).toBe('#0c1524')
+  })
+
+  it('cỡ chữ không dưới 12px; body 16px, bảng 14px, badge 13px', () => {
+    const sizes = ['--ws-t-badge', '--ws-t-rail', '--ws-t-chip', '--ws-t-sub', '--ws-t-card', '--ws-t-base', '--ws-t-lead', '--ws-t-table', '--ws-t-caption']
+    for (const token of sizes) {
+      expect(px(root().get(token)), token).toBeGreaterThanOrEqual(12)
+    }
+    expect(root().get('--ws-t-badge')).toBe('13px')
+    expect(root().get('--ws-t-base')).toBe('16px')
+    expect(root().get('--ws-t-table')).toBe('14px')
+    expect(root().get('--ws-t-card')).toBe('15px')
+  })
+
+  it('thang heading có đủ bậc 18/20/24/30/36', () => {
+    const heading = ['--ws-t-h4', '--ws-t-h3', '--ws-t-h2', '--ws-t-h1', '--ws-t-display'].map((token) => px(root().get(token)))
+    expect(heading).toEqual([18, 20, 24, 30, 36])
+    expect(root().get('--ws-t-kpi')).toBe('30px')
+  })
+
+  it('spacing là hệ 4pt (chỉ s1=2px dùng căn chỉnh)', () => {
+    expect(root().get('--ws-s1')).toBe('2px')
+    for (let step = 2; step <= 10; step += 1) {
+      expect(px(root().get(`--ws-s${step}`)) % 4, `--ws-s${step}`).toBe(0)
+    }
+    expect(root().get('--ws-s7')).toBe('24px')
+    expect(root().get('--ws-s8')).toBe('32px')
+  })
+
+  it('radius tiết chế: 4/6/8/10/12/16, pill chỉ 999', () => {
+    expect(root().get('--ws-r-xs')).toBe('4px')
+    expect(root().get('--ws-r-tick')).toBe('6px')
+    expect(root().get('--ws-r-sm')).toBe('8px')
+    expect(root().get('--ws-r-menu')).toBe('10px')
+    expect(root().get('--ws-r-card')).toBe('12px')
+    expect(root().get('--ws-r')).toBe('12px')
+    expect(root().get('--ws-r-dialog')).toBe('16px')
+    expect(root().get('--ws-r-pill')).toBe('999px')
+  })
+
+  it('có token chiều cao chuẩn cho nút, ô nhập, chip, hàng bảng', () => {
+    expect(root().get('--ws-btn-h')).toBe('36px')
+    expect(root().get('--ws-field-h')).toBe('40px')
+    expect(root().get('--ws-chip-h')).toBe('26px')
+    expect(root().get('--ws-row-h')).toBe('52px')
+  })
+
+  it('có token tương tác và màu focus đặc ở cả hai theme', () => {
+    for (const token of ['--ws-row-hover', '--ws-row-selected', '--ws-focus', '--ws-disabled-bg', '--ws-disabled-fg']) {
+      expect(root().has(token), `light ${token}`).toBe(true)
+      expect(dark().has(token), `dark ${token}`).toBe(true)
+    }
+  })
+
+  it('có 6 màu chart riêng cho từng theme', () => {
+    for (const token of ['--ws-chart-1', '--ws-chart-2', '--ws-chart-3', '--ws-chart-4', '--ws-chart-5', '--ws-chart-6', '--ws-chart-grid', '--ws-chart-axis']) {
+      expect(root().has(token), `light ${token}`).toBe(true)
+      expect(dark().has(token), `dark ${token}`).toBe(true)
+    }
+  })
+
+  it('bóng đổ tiết chế: panel 1 lớp, dialog tối đa alpha 0,16', () => {
+    expect(root().get('--ws-shadow-panel')).toBe('0 1px 3px rgb(15 23 42 / 0.06)')
+    expect(root().get('--ws-shadow-dialog')).toBe('0 12px 32px rgb(15 23 42 / 0.16)')
+  })
+})

@@ -224,7 +224,9 @@ describe('component dùng chung', () => {
     const hover = /(\.portal-table--sticky-actions tbody tr:hover[^{]*)\{([^}]*)\}/.exec(css)
     expect(hover, 'thiếu quy tắc hover cột thao tác dính').not.toBeNull()
     expect(hover[1]).toContain(':is(th, td):last-child')
-    expect(hover[2]).toMatch(/background-color:\s*var\(--ws-chip-bg\)/)
+    // Hàng hover đọc từ token tương tác dùng chung với các ô còn lại, để cột
+    // dính không lệch màu khi hover.
+    expect(hover[2]).toMatch(/background-color:\s*var\(--ws-row-hover\)/)
   })
 
   it('--ws-panel-solid có mặt ở cả hai chế độ với nền đục', () => {
@@ -520,7 +522,7 @@ describe('bảng chứng nhận gần đây trên trang Tổng quan', () => {
     const students = (studentId) => sampleStudents.find((item) => item.studentId === studentId).fullName
     expect(revoked).toContain('02300001')
     expect(revoked).toContain(students(3))
-    expect(revoked).toContain('portal-chip--mute')
+    expect(revoked).toContain('portal-chip--warn')
     expect(issued).toContain('02400001')
     expect(issued).toContain(students(1))
     expect(issued).toContain('portal-chip--success')
@@ -701,10 +703,11 @@ describe('trang Chứng nhận', () => {
     // height on the standalone rule would, so the grouped body is guarded too.
     expect(shared[1]).not.toMatch(/(?:^|;)\s*height:/)
 
-    // …and only the single-line shape keeps the fixed height.
+    // …and only the single-line shape keeps the fixed height, now from the token
+    // scale so the field can grow with the type size (bản chuẩn hoá 22/12/2026).
     const single = /(?:^|\n)\.fld\s*\{([^}]*)\}/.exec(css)
     expect(single, 'thiếu quy tắc .fld').not.toBeNull()
-    expect(single[1]).toMatch(/height:\s*32px/)
+    expect(single[1]).toMatch(/height:\s*var\(--ws-field-h\)/)
 
     // The standalone textarea rule, not the shared one: `display: block` only
     // exists here, so a match on the grouped body cannot pass this guard.
@@ -729,7 +732,7 @@ describe('bảng tone trạng thái', () => {
   it('mỗi trạng thái mang đúng tone của spec §6.6.1', () => {
     const vocabularies = [
       ['chứng nhận', certificateStatuses.map(({ status, tone }) => [status, { tone }]), {
-        Issued: 'success', Generating: 'info', Failed: 'danger', Revoked: 'mute',
+        Issued: 'success', Generating: 'info', Failed: 'danger', Revoked: 'warn',
       }],
       ['duyệt tham gia', Object.entries(approvalStatuses), {
         Pending: 'warn', Approved: 'success', Rejected: 'danger',
@@ -907,10 +910,12 @@ describe('cổng sinh viên và màn hình độc lập', () => {
     const light = render('light')
     expect(light).toContain('class="portal-theme-toggle')
     expect(light).toContain('aria-label="Chuyển sang chế độ tối"')
-    expect(light).toContain('🌙')
+    // SVG, not emoji: emoji render differently per OS and read as decoration.
+    expect(light).toContain('<svg')
+    expect(light).not.toMatch(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/u)
     const dark = render('dark')
     expect(dark).toContain('aria-label="Chuyển sang chế độ sáng"')
-    expect(dark).toContain('☀️')
+    expect(dark).toContain('<svg')
   })
 
   // R124: the student portal is the last consumer of the legacy shell.
@@ -1165,5 +1170,41 @@ describe('cổng sinh viên và màn hình độc lập', () => {
     expect(preview).toContain('portal-shell--no-sidebar')
     expect(preview).toContain('Chọn hồ sơ xem thử')
     expect(preview).toContain('Về đăng nhập')
+  })
+})
+
+// Bản chuẩn hoá 22/12/2026: quy chuẩn component đọc từ token chiều cao/cỡ chữ,
+// chip không còn pill, bảng có hàng 52px và panel dùng viền thay bóng nặng.
+describe('component theo bản chuẩn hoá institutional modern', () => {
+  const css = () => readFileSync(new URL('../src/tokens/components.css', import.meta.url), 'utf-8').replace(/\/\*[\s\S]*?\*\//g, '')
+  const rule = (selector) => {
+    const match = new RegExp(`(?:^|\\n)${selector}\\s*\\{([^}]*)\\}`).exec(css())
+    expect(match, `thiếu quy tắc ${selector}`).not.toBeNull()
+    return match[1]
+  }
+
+  it('chip trạng thái 13px, radius 6, cao theo token — không còn pill', () => {
+    const chip = rule('\\.portal-chip')
+    expect(chip).toMatch(/font-size:\s*var\(--ws-t-badge\)/)
+    expect(chip).toMatch(/border-radius:\s*var\(--ws-r-tick\)/)
+    expect(chip).toMatch(/min-height:\s*var\(--ws-chip-h\)/)
+    expect(chip).not.toMatch(/--ws-r-pill/)
+  })
+
+  it('bảng dùng cỡ chữ 14px và chiều cao hàng chuẩn', () => {
+    expect(rule('\\.portal-table')).toMatch(/font-size:\s*var\(--ws-t-table\)/)
+    const cells = rule('\\.portal-table td,\\s*\\.portal-table tbody th')
+    expect(cells).toMatch(/height:\s*var\(--ws-row-h\)/)
+    expect(cells).toMatch(/padding:\s*var\(--ws-s4\) var\(--ws-s6\)/)
+  })
+
+  it('nút và ô nhập lấy chiều cao từ token', () => {
+    expect(rule('\\.btn')).toMatch(/min-height:\s*var\(--ws-btn-h\)/)
+    expect(rule('\\.fld')).toMatch(/height:\s*var\(--ws-field-h\)/)
+  })
+
+  it('panel có viền 1px và bóng 1 lớp thay vì bóng nặng', () => {
+    expect(rule('\\.portal-panel')).toMatch(/border:\s*1px solid var\(--ws-line\)/)
+    expect(rule('\\.portal-panel')).toMatch(/box-shadow:\s*var\(--ws-shadow-panel\)/)
   })
 })
