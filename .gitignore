@@ -38,3 +38,5 @@ docs/superpowers/
 # Công cụ agent (skill local, không commit)
 .agents/
 skills-lock.json
+opencode.json
+.cbmignore
